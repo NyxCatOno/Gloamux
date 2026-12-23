@@ -1,0 +1,15 @@
+# Only the public product profile belongs in this repository.
+# App sources, website, credentials, archives and new files stay local by default.
+/*
+!/.gitignore
+!/README.md
+!/public-profile/
+/public-profile/*
+!/public-profile/README.zh-TW.md
+!/public-profile/README.zh-CN.md
+!/public-profile/README.ja.md
+!/public-profile/README.es.md
+!/public-profile/images/
+/public-profile/images/*
+!/public-profile/images/workspace.png
+!/public-profile/images/review.png

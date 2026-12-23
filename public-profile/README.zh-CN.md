@@ -1,0 +1,27 @@
+# Gloamux
+
+[English](../README.md) · [繁體中文](../public-profile/README.zh-TW.md) · **简体中文** · [日本語](../public-profile/README.ja.md) · [Español](../public-profile/README.es.md)
+
+## 适用于 Apple 芯片 Mac 的 SSH、SFTP 和远程桌面
+
+并排打开两个 SSH 终端，查看当前主机的文件，再切换到同一工作区内的 Windows 桌面。Gloamux 支持 macOS 14 及以上版本。
+
+**[官网](https://gloamux.gloamkit.net/)** · [更新记录](https://gloamux.gloamkit.net/releases/)
+
+![两个 SSH 会话和远程文件侧栏](images/workspace.png)
+
+## 管理多台主机
+
+- 按环境对主机分组。向多个终端发送命令前，先核对目标的 PROD 标签。
+- 单个文件可从侧栏上传，整个文件夹则可以用双栏传输队列。
+- 在标签页中直接连接 RDP 和 VNC，也能通过已保存的 SSH 跳板机连接。
+
+## 审核 AI 代理命令
+
+Free 包含 CLI，可逐条审核 MCP 代理对允许访问的会话提出的命令。Plus 还提供下图中的代理控制中心、环境规则和可还原的文件快照。
+
+![Plus 控制中心的待批准命令和活动时间轴](images/review.png)
+
+## 使用指南
+
+[导入会话](https://gloamux.gloamkit.net/import/) · [通过 SSH 连接 RDP 和 VNC](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [安全说明](https://gloamux.gloamkit.net/security/)

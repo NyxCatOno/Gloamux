@@ -1,0 +1,27 @@
+# Gloamux
+
+[English](../README.md) · [繁體中文](../public-profile/README.zh-TW.md) · [简体中文](../public-profile/README.zh-CN.md) · [日本語](../public-profile/README.ja.md) · **Español**
+
+## SSH, SFTP y escritorios remotos para Mac con chip de Apple
+
+Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccionado y pasa a un escritorio de Windows en el mismo espacio de trabajo. Gloamux requiere macOS 14 o posterior.
+
+**[Sitio oficial](https://gloamux.gloamkit.net/)** · [Notas de versión](https://gloamux.gloamkit.net/releases/)
+
+![Dos terminales SSH y un panel de archivos remotos](images/workspace.png)
+
+## Gestionar varios servidores
+
+- Agrupa los equipos por entorno. Comprueba las etiquetas PROD antes de enviar un comando a varias terminales.
+- Sube un archivo desde el panel lateral o usa la cola de transferencia de dos paneles para una carpeta.
+- Abre RDP y VNC en pestañas, directamente o a través de un servidor de salto SSH guardado.
+
+## Revisar comandos de IA
+
+Free incluye la CLI y la revisión individual de comandos MCP en las sesiones autorizadas. Plus añade el centro de control de la imagen, reglas por entorno e instantáneas para restaurar archivos.
+
+![Comando pendiente de aprobación e historial de actividad en Plus](images/review.png)
+
+## Guías
+
+[Importar sesiones](https://gloamux.gloamkit.net/import/) · [RDP y VNC por SSH](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [Seguridad](https://gloamux.gloamkit.net/security/)

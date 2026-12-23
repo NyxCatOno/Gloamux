@@ -1,0 +1,27 @@
+# Gloamux
+
+[English](../README.md) · [繁體中文](../public-profile/README.zh-TW.md) · [简体中文](../public-profile/README.zh-CN.md) · **日本語** · [Español](../public-profile/README.es.md)
+
+## Apple シリコン搭載 Mac のための SSH、SFTP、リモートデスクトップ
+
+2 つの SSH 端末を並べ、選択中のサーバーのファイルを確認し、同じワークスペース内で Windows デスクトップに切り替えられます。macOS 14 以降に対応しています。
+
+**[公式サイト](https://gloamux.gloamkit.net/)** · [リリースノート](https://gloamux.gloamkit.net/releases/)
+
+![2 つの SSH 端末とリモートファイルの一覧](images/workspace.png)
+
+## 複数のホストを管理する
+
+- ホストを環境別に整理できます。コマンドの一斉送信前に対象の PROD ラベルを確認してください。
+- 単一ファイルはサイドバーから、フォルダは 2 ペインの転送画面からアップロードできます。
+- RDP と VNC はタブで開きます。直接接続のほか、保存した SSH 踏み台経由でも接続できます。
+
+## AI のコマンドを確認する
+
+Free では CLI を利用でき、許可したセッションで MCP のコマンドを個別に確認できます。Plus では下図の管理センター、環境別ルール、ファイル復元用のスナップショットも使えます。
+
+![Plus 管理センターの承認待ちコマンドと操作履歴](images/review.png)
+
+## ガイド
+
+[接続設定のインポート](https://gloamux.gloamkit.net/import/) · [SSH 経由の RDP と VNC](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [セキュリティ](https://gloamux.gloamkit.net/security/)
