@@ -24,4 +24,6 @@ Free 內含 CLI，可逐條審核 MCP 代理對允許連線提出的指令。Plu
 
 ## 操作指南
 
+[繁體中文手冊](../docs/zh-TW/USER-GUIDE.md) · [English guide](../docs/en/USER-GUIDE.md)
+
 [匯入連線](https://gloamux.gloamkit.net/zh/import/) · [透過 SSH 使用 RDP 與 VNC](https://gloamux.gloamkit.net/zh/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/zh/mcp/) · [CLI](https://gloamux.gloamkit.net/zh/cli/) · [安全說明](https://gloamux.gloamkit.net/zh/security/)

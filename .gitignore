@@ -1,4 +1,4 @@
-# Only the public product profile belongs in this repository.
+# Only the public product profile and reviewed user guides belongs in this repository.
 # App sources, website, credentials, archives and new files stay local by default.
 /*
 !/.gitignore
@@ -13,3 +13,12 @@
 /public-profile/images/*
 !/public-profile/images/workspace.png
 !/public-profile/images/review.png
+
+!/docs/
+/docs/*
+!/docs/en/
+!/docs/zh-TW/
+/docs/en/*
+/docs/zh-TW/*
+!/docs/en/USER-GUIDE.md
+!/docs/zh-TW/USER-GUIDE.md
