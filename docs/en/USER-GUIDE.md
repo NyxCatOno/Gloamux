@@ -751,7 +751,7 @@ A file that cannot be read is never written over. Repair it and choose **Retry**
 
 Choose **Gloamux › About Gloamux** to see the running copy’s version, build, installation path and update status. If **Check for Updates** is dimmed, About explains why. The release lets you turn on **Check for updates automatically** in **Settings › General**.
 
-Starting with the next release, automatic and manual update checks use only AWS CloudFront. If it is unavailable, try again later. The preview site has no installer link. FTPS file transfers remain available.
+[Download Gloamux for Mac](https://updates.gloamux.gloamkit.net/Gloamux.dmg). Automatic and manual updates use AWS CloudFront. If it is unavailable, try again later. FTPS file transfers remain available.
 
 **Gloamux Dev** has no update feed. Install the release as `Gloamux.app` and the development build as `Gloamux Dev.app` to keep both. They use separate preferences and default workspaces. Each app includes its own `Contents/Resources/bin/gloamux`. Run `gloamux --version --json` to check which copy your shell uses.
 

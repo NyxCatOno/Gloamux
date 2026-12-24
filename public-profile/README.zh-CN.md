@@ -6,7 +6,11 @@
 
 并排打开两个 SSH 终端，查看当前主机的文件，再切换到同一工作区内的 Windows 桌面。Gloamux 支持 macOS 14 及以上版本。
 
-**[官网](https://gloamux.gloamkit.net/)** · [更新记录](https://gloamux.gloamkit.net/releases/)
+**[免费下载 Mac 版 · 2.1.16](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+
+在「设置 → 账号」免费试用 Plus 30 天，无需登录或信用卡。试用结束后可继续使用免费版。
+
+**[官网](https://gloamux.gloamkit.net/zh-cn/)** · [更新记录](https://gloamux.gloamkit.net/zh-cn/releases/)
 
 ![两个 SSH 会话和远程文件侧栏](images/workspace.png)
 
@@ -24,4 +28,4 @@ Free 包含 CLI，可逐条审核 MCP 代理对允许访问的会话提出的命
 
 ## 使用指南
 
-[导入会话](https://gloamux.gloamkit.net/import/) · [通过 SSH 连接 RDP 和 VNC](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [安全说明](https://gloamux.gloamkit.net/security/)
+[导入会话](https://gloamux.gloamkit.net/zh-cn/import/) · [通过 SSH 连接 RDP 和 VNC](https://gloamux.gloamkit.net/zh-cn/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/zh-cn/mcp/) · [CLI](https://gloamux.gloamkit.net/zh-cn/cli/) · [安全说明](https://gloamux.gloamkit.net/zh-cn/security/)

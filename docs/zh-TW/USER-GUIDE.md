@@ -750,7 +750,7 @@ Gloamux 會從輸入指令時的提示字元追蹤到下一個提示字元，並
 
 選 **Gloamux › 關於 Gloamux** 即可查看目前執行的版本、build、安裝路徑和更新狀態。若 **檢查更新** 呈灰色，「關於」會顯示原因。正式版可在 **設定 › 一般** 開啟 **自動檢查更新**。
 
-後續新版的手動與自動更新都只連線至 AWS CloudFront。若暫時無法連線，請稍後重試。預覽中的官網不提供安裝檔連結。這項變更不影響 FTPS 檔案傳輸。
+[下載 Mac 版 Gloamux](https://updates.gloamux.gloamkit.net/Gloamux.dmg)。手動與自動更新都只連線至 AWS CloudFront。若暫時無法連線，請稍後重試。FTPS 檔案傳輸不受影響。
 
 **Gloamux Dev** 沒有更新來源。若要保留兩個版本，請將正式版安裝為 `Gloamux.app`，開發版安裝為 `Gloamux Dev.app`。兩者各自使用獨立的偏好設定和預設工作區，也各有一份 `Contents/Resources/bin/gloamux`。執行 `gloamux --version --json` 即可確認 shell 使用哪一份。
 

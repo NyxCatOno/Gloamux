@@ -6,7 +6,11 @@
 
 2 つの SSH 端末を並べ、選択中のサーバーのファイルを確認し、同じワークスペース内で Windows デスクトップに切り替えられます。macOS 14 以降に対応しています。
 
-**[公式サイト](https://gloamux.gloamkit.net/)** · [リリースノート](https://gloamux.gloamkit.net/releases/)
+**[Mac 版を無料でダウンロード · 2.1.16](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+
+「設定 → アカウント」で Plus を 30 日間無料で試せます。アカウントやカードは不要です。体験期間終了後も無料版を利用できます。
+
+**[公式サイト](https://gloamux.gloamkit.net/ja/)** · [リリースノート](https://gloamux.gloamkit.net/ja/releases/)
 
 ![2 つの SSH 端末とリモートファイルの一覧](images/workspace.png)
 
@@ -24,4 +28,4 @@ Free では CLI を利用でき、許可したセッションで MCP のコマ�
 
 ## ガイド
 
-[接続設定のインポート](https://gloamux.gloamkit.net/import/) · [SSH 経由の RDP と VNC](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [セキュリティ](https://gloamux.gloamkit.net/security/)
+[接続設定のインポート](https://gloamux.gloamkit.net/ja/import/) · [SSH 経由の RDP と VNC](https://gloamux.gloamkit.net/ja/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/ja/mcp/) · [CLI](https://gloamux.gloamkit.net/ja/cli/) · [セキュリティ](https://gloamux.gloamkit.net/ja/security/)

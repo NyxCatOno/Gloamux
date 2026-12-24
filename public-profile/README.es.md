@@ -6,7 +6,11 @@
 
 Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccionado y pasa a un escritorio de Windows en el mismo espacio de trabajo. Gloamux requiere macOS 14 o posterior.
 
-**[Sitio oficial](https://gloamux.gloamkit.net/)** · [Notas de versión](https://gloamux.gloamkit.net/releases/)
+**[Descargar gratis para Mac · 2.1.16](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+
+Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuenta ni tarjeta. Al terminar, puedes seguir usando la versión gratuita.
+
+**[Sitio oficial](https://gloamux.gloamkit.net/es/)** · [Notas de versión](https://gloamux.gloamkit.net/es/releases/)
 
 ![Dos terminales SSH y un panel de archivos remotos](images/workspace.png)
 
@@ -24,4 +28,4 @@ Free incluye la CLI y la revisión individual de comandos MCP en las sesiones au
 
 ## Guías
 
-[Importar sesiones](https://gloamux.gloamkit.net/import/) · [RDP y VNC por SSH](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [Seguridad](https://gloamux.gloamkit.net/security/)
+[Importar sesiones](https://gloamux.gloamkit.net/es/import/) · [RDP y VNC por SSH](https://gloamux.gloamkit.net/es/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/es/mcp/) · [CLI](https://gloamux.gloamkit.net/es/cli/) · [Seguridad](https://gloamux.gloamkit.net/es/security/)
