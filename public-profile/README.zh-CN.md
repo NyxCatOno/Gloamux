@@ -6,7 +6,7 @@
 
 并排打开两个 SSH 终端，查看当前主机的文件，再切换到同一工作区内的 Windows 桌面。Gloamux 支持 macOS 14 及以上版本。
 
-**[免费下载 Mac 版 · 2.1.16](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[免费下载 Mac 版 · 2.1.18](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 在「设置 → 账号」免费试用 Plus 30 天，无需登录或信用卡。试用结束后可继续使用免费版。
 

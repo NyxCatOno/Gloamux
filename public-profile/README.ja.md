@@ -6,7 +6,7 @@
 
 2 つの SSH 端末を並べ、選択中のサーバーのファイルを確認し、同じワークスペース内で Windows デスクトップに切り替えられます。macOS 14 以降に対応しています。
 
-**[Mac 版を無料でダウンロード · 2.1.16](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Mac 版を無料でダウンロード · 2.1.18](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 「設定 → アカウント」で Plus を 30 日間無料で試せます。アカウントやカードは不要です。体験期間終了後も無料版を利用できます。
 
