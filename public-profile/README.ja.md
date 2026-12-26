@@ -12,6 +12,8 @@
 
 **[公式サイト](https://gloamux.gloamkit.net/ja/)** · [リリースノート](https://gloamux.gloamkit.net/ja/releases/)
 
+`gloamux history status` でログを確認し、必要なセッションだけを書き出せます。Plus ではコマンド出力の検索と、個人の接続や設定の暗号化された iCloud 同期も利用できます。パスワード、鍵、ログは同期しません。
+
 ![2 つの SSH 端末とリモートファイルの一覧](images/workspace.png)
 
 ## 複数のホストを管理する

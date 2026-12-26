@@ -12,6 +12,8 @@ Start a free 30-day Plus trial in **Settings → Account**. No account or card r
 
 **[Website](https://gloamux.gloamkit.net/)** · [Release notes](https://gloamux.gloamkit.net/releases/)
 
+Check Session Log with `gloamux history status` and export just the sessions you need. Plus adds command response search and optional encrypted iCloud sync for personal connections and preferences. Passwords, keys and logs stay out of sync.
+
 ![Two SSH sessions and a remote file browser](public-profile/images/workspace.png)
 
 ## Working with servers

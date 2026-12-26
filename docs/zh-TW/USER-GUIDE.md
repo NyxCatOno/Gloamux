@@ -6,6 +6,8 @@
 
 這份手冊依照實際使用的順序，介紹 Gloamux 的所有功能。選單、按鈕和設定名稱與 App 的繁體中文介面完全一致。最後幾章是參考表：所有選單項目、快捷鍵、設定和命令列指令。
 
+**Free 與 Plus 2.1.19** · 使用 `gloamux history status` 檢查日誌，或用 `gloamux history export report.json "deploy"` 匯出符合條件的工作階段。Plus 還能搜尋指令回覆，並可選擇透過 iCloud 加密同步個人連線、資料夾和部分偏好設定。密碼、金鑰與日誌不會同步。
+
 ## 目錄
 
 - [安裝與第一次開啟](#安裝與第一次開啟)
@@ -184,8 +186,9 @@ Gloamux 需要 macOS 14 以上、Apple 晶片的 Mac（M1 或更新）。
 - **+** 旁的排序按鈕可選自訂順序、**名稱升序** 或 **名稱降序**，資料夾一律排在前面。依名稱排序時把項目拖到兩列之間，會把畫面上的順序存成自訂順序並切換到 **自訂**，項目就留在放下的位置。
 - **搜尋連線** 會篩選連線樹；搜尋資料夾名稱會列出其中所有項目。
 - 每個可見的已存主機後面有一個圓點，顯示主機能否連線。見[安全](#11-安全)。
+- 按住 ⌘ 逐筆選取或取消選取，按住 ⇧ 選取連續範圍。在已選的連線上按右鍵，可整批移至資料夾、分享符合條件的 SSH 或 SFTP 連線給團隊，或確認後刪除本機項目。右鍵點選範圍外的連線時，只會操作該筆。批次操作請勿混選資料夾。
 
-**+** 選單提供 **新增資料夾**、**儲存目前連線**、**其他連線**、**探索主機**、**匯入**、**匯出所有連線**、**全部展開**、**全部收合** 和 **貼到根資料夾**。
+用 **＋** 新增資料夾、連線設定、儲存目前連線或探索主機。排序、匯入、匯出、全部展開、全部收合和貼到根資料夾都在 **⋯** 選單。
 
 在連線上按右鍵：
 
@@ -258,9 +261,9 @@ XQuartz 預設的 DISPLAY（launchd socket 路徑）可以直接使用，不必�
 
 ## 4. 密碼、金鑰與密碼庫
 
-### 共享資產與本機保護（開發中）
+### 共享資產與本機保護
 
-支援共享資產的帳號服務上線後，選取有有效席位的團隊，在「共享資產」按重新整理。一般成員可以檢視，管理員與擁有者可以新增、編輯和刪除。儲存前核對團隊名稱。SSH 與 SFTP 只分享名稱、主機與連接埠。指令和 Runbook 會分享全文，請先移除機密。App 不會自動上傳個人連線、套用團隊設定或執行共享指令。若版本衝突或連線中斷，先重新整理再決定是否重做。
+選取有有效席位的團隊，在「共享資產」檢視內容。新版會自動載入，若其他成員剛修改過，請按重新整理。一般成員可以檢視，管理員與擁有者可以新增、編輯和刪除。儲存前核對團隊名稱。SSH 與 SFTP 只分享名稱、主機與連接埠。指令和 Runbook 會分享全文，請先移除機密。App 不會自動上傳個人連線、套用團隊設定或執行共享指令。若版本衝突或連線中斷，先重新整理再決定是否重做。
 
 發行版首次遇到未驗證的主機紀錄時，請向管理員核對指紋再信任。舊分頁配置或內容無法驗證時，請手動開啟連線。工作區鎖定會取消等待中的登入並清除暫存密碼。已建立的連線可以繼續運作。
 
@@ -354,6 +357,12 @@ XQuartz 預設的 DISPLAY（launchd socket 路徑）可以直接使用，不必�
 - 可辨識的輸出會顯示在該指令下方，可在 **全部**、**指令** 和下載的文字紀錄中查看。Gloamux 透過 shell integration 標記或再次出現的相同提示字元確認輸出結束。沒有取得輸出時只顯示指令。Vim 等全螢幕編輯器只保留啟動指令。可辨識的機密會遮蔽，session key 只顯示前四個字元。紀錄保留一年，最多 2,000 筆。
 
 ### 連線紀錄
+
+正式版會將工作區的連線紀錄逐筆加密，金鑰留在這台 Mac 的鑰匙圈，設定備份與個人同步都不含這份紀錄。第一次開啟原工作區會轉換舊紀錄。請在原機器、原工作區確認能讀取後再移機。舊備份或複本仍可能包含明文。若畫面出現無法儲存或驗證的提示，請先保留原檔，確認已解鎖並使用原工作區。
+
+每次從 CLI 讀取連線紀錄都需要確認。自行匯出的文字、JSON、CSV 和另外啟用的終端機 .log 檔可直接讀取，請選擇僅自己能存取且不會同步的資料夾。錄影和核准傳送的截圖可能包含畫面上的機密值。
+
+Plus 背景工作請使用伺服器上已設定的變數。指令含可辨識的機密值時會暫停送出。遠端輸出仍可能含有敏感資料。新工作結束或確認失聯滿七天後，在下次檢查、讀取該工作或啟動新工作時清除遠端指令與輸出。未再連線就不會觸發清理。此機制保留本機連線紀錄。
 
 - **終端 › 錄製與紀錄 › 開始連線紀錄**（⌥⌘L）會把終端顯示的內容存成檔案，格式為純文字或含控制序列，可能的機密會被遮蔽。
 - **設定 › 終端 › 記錄每個連線** 會從每個終端開啟時開始記錄。
@@ -552,6 +561,18 @@ SSH 連線使用 SFTP、舊版 SCP，或在伺服器沒有 SFTP 子系統時改�
 
 ## 12. 匯入、匯出與備份
 
+### iCloud 加密同步（Plus）
+
+1. 兩台 Mac 以同一 Apple 帳號開啟 iCloud 雲碟。第一台到「設定 → 一般 → iCloud 加密同步」，選「設定 → 第一台 Mac」，妥善保存產生的同步金鑰，勾選確認後啟用，等待上傳完成。
+2. 第二台選「其他 Mac」，輸入同一把金鑰。再次選「第一台 Mac」會建立獨立的一組。個人連線依識別碼合併，偏好設定先沿用第一台的值。
+3. Plus 有效且工作區解鎖時，App 每 30 秒檢查一次，也能按「立即同步」。修改與刪除都會同步。兩台離線修改同一筆時，可選擇保留哪一端的變更。遇到同名項目或本機設定不相容，請調整項目後重試。若兩台都已有連線，建議先備份。
+
+同步範圍包含資料夾階層、排序、環境標記、連線目的地與使用者名稱、主題、App 字級、終端字型、游標、間距、透明度、對比、連字、模糊字元寬度、鈴聲與 Dock 彈跳提示。序列埠、經代理或跳板的連線、透過閘道的遠端桌面和工作階段金鑰連線保留在本機。密碼、密碼庫、SSH 金鑰與代理、主機信任、啟動指令、本機路徑及團隊資料均排除。每台 Mac 需自行設定登入憑證。請勿在名稱中填入機密。
+
+「關閉」會從這台 Mac 移除同步金鑰，保留本機連線與 iCloud 雲碟中的加密檔。請另存金鑰，遺失後 Gloamux 無法找回。同步預設關閉，仍請另外備份。
+
+App 開啟時，可用 `gloamux config sync-status` 查詢、`gloamux config sync-now` 立即同步。啟用與衝突選擇在設定頁操作。請勿把同步金鑰放進命令列。
+
 ### 匯入連線
 
 從工具列的 **新連線** 選單選 **匯入連線**，或從連線樹 **+** 選單選 **匯入**。Gloamux 會先顯示預覽。
@@ -577,7 +598,7 @@ CSV 欄位：`host`（必填），以及選填的 `folder`（例如 `Team/Prod`�
 
 **設定 › 一般 › 全部設定 › 輸出** 會把連線和帳號、常用指令、觸發規則、runbook、主機金鑰、主題、版面、設定和密碼庫存成一個 `.gloamuxconfig` 檔，旁邊附一個 `.sha256` 檔。
 
-App 輸出時須輸入並確認備份密碼。請分別保存備份密碼與密碼庫主密碼。舊備份仍可匯入。關閉 App 後可執行 `gloamux config export PATH --password-stdin` 或 `gloamux config import PATH --password-stdin`，從標準輸入讀取一行備份密碼。CLI 輸出省略此選項會沿用舊格式，密碼庫以外的設定仍可直接讀取。
+App 輸出時須輸入並確認備份密碼。請分別保存備份密碼與密碼庫主密碼。舊備份仍可匯入。關閉 App 後可執行 `gloamux config export PATH --password-stdin` 或 `gloamux config import PATH --password-stdin`，從標準輸入讀取一行備份密碼。CLI 預設加密，直接在終端執行會以隱藏輸入方式詢問密碼。只有明確指定 `--plaintext` 才會匯出可直接讀取的設定。還原舊格式請先使用 `config import PATH --plaintext` 確認來源與差異，確定後加上 `--confirm-restore`。
 
 - 密碼庫仍以主密碼加密，主密碼不會存進檔案。這台 Mac 記住的密碼不會包含在內。
 - **匯入** 會用 `.sha256` 核對檔案、取代上述所有內容，並重新啟動 Gloamux。原本的內容會先保存在 Gloamux 資料夾的 `Backups` 資料夾。
@@ -722,7 +743,7 @@ Gloamux 會從輸入指令時的提示字元追蹤到下一個提示字元，並
 
 **檔案修改與三層回滾（Rollback）**（Plus），位於 **設定 › AI 代理 › 活動紀錄**、**報告**與 **AI 代理控制中心**時間軸，即使中間已經隔了一大串後續指令，仍可回溯過去的操作：
 
-- **第 1 層——精確檔案快照**：Gloamux 在工作區資料夾中保留最近 500 筆修改前版本（僅你的帳號可讀取，不納入設定備份），涵蓋 `propose_file_edit` 以及執行改檔 shell 指令（`>`、`>>`、`tee`、`sed -i`、`cp`、`mv`、具體單檔 `rm`、`touch`、`truncate`）前的自動輕量預存快照。點按 **立即比對** 或 **還原** 時，若伺服器檔案之後又被改過，會直接顯示「伺服器現況 vs 修改前快照」的即時 diff；**整批回滾本次執行** 則會將同一次執行動過的所有檔案依逆序還原。
+- **第 1 層——精確檔案快照**會為 `propose_file_edit` 和可辨識的改檔指令（`>`、`>>`、`tee`、`sed -i`、`cp`、`mv`、單檔 `rm`、`touch`、`truncate`）保存加密副本，最多 500 筆，載入和新增時清除滿 90 天的項目。設定備份不含快照。**立即比對** 和 **還原** 會遮罩預覽中可辨識的機密。還原使用完整原始內容，驗證失敗時會停止。**整批回滾本次執行** 會依逆序逐檔還原。
 - **第 2 層——常見指令精確反操作**：執行可逆標準運維指令（`chmod` 預先記錄原八進位權限、`systemctl start/stop/enable/disable` 預檢狀態、`mkdir`、`mv`、`ln -s`、`docker`/`podman`、`apt`/`pip`/`npm`/`brew install`）前自動保存反操作指令，並自動掃描同連線後續跑過的所有指令標出潛在衝突。
 - **第 3 層——本機 Apple Intelligence 回滾規劃**：對沒有快照也沒有標準反操作的歷史指令，按 **用 Apple Intelligence 規劃**會在此 Mac 本機一併閱讀該指令、去敏輸出與後續指令串，產出可編輯的回滾步驟；若本質上不可逆（例如未備份的遞迴刪除、`DROP TABLE`、外部 HTTP 寫入），則老實標示為 **無法自動回滾**。所有回滾指令一律經你檢查後按 **執行回滾** 才會執行（命令列對應：`gloamux agents rollback-list`、`rollback-plan ENTRY_ID [--ai]`、`rollback-run RUN_ID [--force]`）。
 
@@ -749,6 +770,8 @@ Gloamux 會從輸入指令時的提示字元追蹤到下一個提示字元，並
 ## 16. 更新
 
 選 **Gloamux › 關於 Gloamux** 即可查看目前執行的版本、build、安裝路徑和更新狀態。若 **檢查更新** 呈灰色，「關於」會顯示原因。正式版可在 **設定 › 一般** 開啟 **自動檢查更新**。
+
+即使略過幾個版本，也可以選 **Gloamux › 檢查更新**，直接取得符合系統與授權條件的最新版本。若上一次的提示仍開著，再選一次會重新查詢。已經開始的下載或安裝會繼續。
 
 [下載 Mac 版 Gloamux](https://updates.gloamux.gloamkit.net/Gloamux.dmg)。手動與自動更新都只連線至 AWS CloudFront。若暫時無法連線，請稍後重試。FTPS 檔案傳輸不受影響。
 
@@ -896,7 +919,7 @@ Gloamux 會從輸入指令時的提示字元追蹤到下一個提示字元，並
 | **響鈴時跳動 Dock 圖示**（`terminal.bell-bounces-dock`） | Gloamux 在背景時。預設開啟。 |
 | **寬度不明確的字元以雙寬顯示**（`terminal.ambiguous-wide`） | 希臘字母、西里爾字母、框線字元與 ① 等符號佔兩格，符合許多中文、日文、韓文伺服器的預期。套用於新的終端。 |
 | **顯示內嵌圖片**（`terminal.inline-images`） | sixel、iTerm2 與 kitty 內嵌圖片。關閉時，詢問是否支援 kitty 圖片的程式不會得到回應。預設開啟。套用於新的終端。 |
-| **ZMODEM 檔案傳輸**（`terminal.zmodem`） | 伺服器上執行 `sz` 或 `rz` 時開始傳輸。預設開啟。 |
+| **ZMODEM 檔案傳輸**（`terminal.zmodem`） | 預設偵測 `sz` 和 `rz`。每批收檔前須確認，最多 32 個檔案、單檔 256 MiB、整批 512 MiB。 |
 | **接收的檔案存放於**（`terminal.zmodem-folder`） | `sz` 傳來的檔案存放位置。未設定時為「下載項目」。 |
 | **單字字元**（`terminal.word-characters`） | 除了字母與數字之外，按兩下時視為單字一部分的字元。預設 `/-+\~_.`。 |
 | **選取即拷貝**（`terminal.copy-on-select`） | 選取文字時立即拷貝。 |
@@ -964,6 +987,8 @@ Gloamux 會從輸入指令時的提示字元追蹤到下一個提示字元，並
 
 ## 20. 命令列一覽
 
+App 開啟時，CLI 操作須經 Mac 擁有者確認。授權限同一工作區、同一啟動程序和同一操作，有效 5 分鐘。例如，核准 `tabs read` 允許此程序讀取工作區內的分頁，傳送指令須另行核准。可從「視窗 → 撤銷 CLI 存取權」立即停止，鎖定工作區也會清除授權。MCP 沿用代理審核規則。授予單一代理限時權限時，請核對名稱旁的連線識別碼，重新連線後需重新授權。
+
 `Gloamux.app` 內含 `gloamux` 指令，`gloam` 是它的簡短名稱。加入路徑：
 
 ```sh
@@ -974,18 +999,22 @@ export PATH="/Applications/Gloamux.app/Contents/Resources/bin:$PATH"
 
 Gloamux 開著時，工作區指令會在 App 裡執行。等待 Touch ID 或主機探索的指令不會擋住其他指令。如果 Gloamux 在 20 秒內沒有接手，指令會撤回、不會執行，可以放心重試。如果 Gloamux 已接手但 5 分鐘後還沒回覆，或在執行途中結束，指令會說明狀況且不會自動重送；請先確認是否已生效。需要 Touch ID 的設定，若等待期間連線被改過就不會儲存，請重新執行指令。
 
+用 `gloamux history status` 檢查日誌能否讀取，以及是否曾發生儲存異常。執行 `gloamux history export results.json "deploy"` 可只匯出符合搜尋條件的工作階段。CSV 只含摘要，JSON 會包含每筆符合條件的工作階段已記錄的全部事件，Plus 也會包含已儲存的回覆。請妥善保管匯出檔。
+
+使用 Plus 時，`history list` 和 `history export` 加上 `--search-output` 就能一併搜尋指令回覆。例如 `gloamux history list 20 "permission denied" --search-output` 只列出摘要，不會印出回覆原文。如需語意搜尋可用 `--semantic`，兩種搜尋模式擇一使用。
+
 | 指令 | 操作 |
 |---|---|
 | `gloamux feedback` | 提交一般回饋或問題回報。`--rating 1..5`、`--message TEXT` 或 `--message-stdin`、`--category feedback\|bug\|feature\|other`、`--area AREA`、`--steps TEXT`、選填 `--email ADDRESS`、`--dry-run`。 |
 | `gloamux ssh SESSION` | 在目前的終端開啟已存 SSH 連線的 shell，並以遠端 shell 的結束狀態結束。選項：`--password-stdin`、`--vault-password-stdin`、`--host-key FINGERPRINT`、`--interactive`。 |
 | `gloamux files OP --session S` | `ls`、`pwd`、`stat`、`get`、`put`、`mkdir`、`mv`、`rm`、`rmdir`、`chmod`。選項：`--protocol sftp\|scp\|ftp\|ftps`、`--recursive`、`--overwrite`、`--resume`、`--allow-plain-ftp`、`--json`，以及 `ssh` 的登入選項。Ctrl-C 會刪除未完成的檔案。 |
 | `gloamux sftp SESSION` | 登入一次，從終端或標準輸入讀取 `sftp` 指令（`ls`、`cd`、`get`、`put`、`mkdir`、`rename`、`rm`、`chmod` 等）。也接受帶主機的 `sftp` 選項，或用 `--command FILE\|-` 讀入整段貼上的指令。選項：`--password-stdin`（密碼或 session key）、`--vault-password-stdin`、`--host-key FINGERPRINT`、`--overwrite`。 |
-| `gloamux history` | `list [COUNT [SEARCH]]`、`show`、`log ID PATH`、`export PATH.csv\|PATH.json`、`remove`、`clear`。 |
-| `gloamux sessions` | `list`、`show`、`mkdir`、`add`、`edit`、`options`（`add` 建立的工作階段與表單相同，`confirm` 預設開啟；可用 `confirm=off` 關閉，需在 Gloamux 中以 Touch ID 確認；`agent=on` 會同時試金鑰檔與 SSH agent，同表單的「SSH agent」勾選框）、`add-other`、`edit-other`、`serial-ports`、`rename`、`move`、`remove`、`env`、`auth`、`cert`（FTPS 憑證指紋，`-` 表示清除）、`from-sftp`、`import`、`export`。 |
+| `gloamux history` | `status`、`list [COUNT [SEARCH]]`、`show`、`log ID PATH`、`export PATH.csv\|PATH.json [SEARCH]`、`remove`、`clear`。 |
+| `gloamux sessions` | `list`、`show`、`mkdir`、`add`、`edit`、`options`（`confirm` 預設開啟。已儲存的 SSH、FTP 和 FTPS 連線可用 `verify-owner=on`，即使密碼庫已解鎖，每次連線仍須通過 macOS 驗證。變更這兩項設定須在 Gloamux 用 Touch ID 或 Mac 密碼確認。`agent=on` 會同時試用金鑰檔與 SSH agent。）、`add-other`、`edit-other`、`serial-ports`、`rename`、`move`、`remove`、`env`、`auth`、`cert`（FTPS 憑證指紋，`-` 表示清除）、`from-sftp`、`import`、`export`。 |
 | `gloamux hosts` | `list`、`history`、`clear-history`、`trust`、`replace`、`remove`、`export`（輸出成 `known_hosts`）、`discover bonjour\|tailscale\|aws`。 |
 | `gloamux web` | [瀏覽器面板](#瀏覽器面板)：`show [URL]`、`hide`、`list`、`open URL`（開新網頁）、`private [URL]`（私密網頁）、`select PAGE`、`close PAGE`、`status PAGE`、`go PAGE URL`、`back PAGE`、`forward PAGE`、`reload PAGE`、`stop PAGE`、`zoom PAGE PERCENT`（50 到 300）、`external PAGE`、`find PAGE [TEXT [next\|previous]]`（不給 TEXT 會關閉搜尋列）、`print PAGE`（列印視窗）、`pdf PAGE PATH`、`screenshot PAGE PATH [visible\|whole]`、`device PAGE fit\|phone\|small-phone\|tablet\|laptop\|rotate\|寬x高`、`appearance PAGE auto\|light\|dark`、`trust PAGE SHA256`、`refuse PAGE`、`history [TEXT]`、`remove-history ID`、`clear-history [hour\|today\|all]`、`bookmarks [TEXT]`、`bookmark PAGE`、`unbookmark ID`、`downloads`、`cancel-download ID`、`clear-downloads [hour\|today\|all]`，以及 `clear-data [hour\|today\|all]`。PAGE 是 `current` 或 `list` 列出的網頁 ID。需要 App 正在執行。 |
 | `gloamux servers` | 瀏覽器面板的[伺服器](#伺服器)：`list [FOLDER]`（存在 Gloamux 中的，以及 FOLDER 或 App 中選取的本機終端所在資料夾的專案伺服器）、`add NAME FOLDER PORT COMMAND [--path PATH]`、`add-remote NAME SESSION PORT [--path PATH]`、`edit SERVER name\|port\|path\|folder\|command\|connection VALUE`（`path -` 會移除路徑），以及 `remove SERVER`。需要 App 正在執行的有：`start SERVER [FOLDER]`（最多等一分鐘讓連接埠回應，再開啟網頁）、`stop SERVER`、`open SERVER`，以及 `output SERVER [LINES]`（它的終端最後幾行，預設 100 行）。專案的伺服器要在它的 `.claude/launch.json` 中變更。 |
-| `gloamux tabs` | `list`、`show`、`open`、`open-window`、`connect`、`local`、`select`、`rename`、`duplicate`、`close`、`disconnect`、`reconnect`、`restart`、`reset`、`clear-scrollback`、`signal`（`INT`、`TERM`、`HUP`、`QUIT`、`KILL`、`BREAK`）、`split`、`unsplit`、`workspace`（`status`、`rename NAME`、`session-bar on\|off`、`readonly on\|off`、`ungroup`、`close`）、`broadcast`、`multiexec`、`window`、`attach`、`read`、`send`、`run`、`paste-history`、`readonly`、`session-bar`、`timestamps`、`copy-mode`、`zmodem`（`status`、`send PATH...` 回應 `rz`、`cancel`）、`log`、`record`、`encoding`、`integration`、`view`、`colors`、`highlights`（任一個給 `-` 就回到預設配色）。`connect USER@HOST[:PORT]` 也接受 `key=PATH`、`agent=on`（可擇一或並用），以及 `sessions options` 除了 `confirm` 以外的設定。`run TAB ''` 只按 Return。`show` 會列出終端選單勾選的狀態：時間戳記、複製模式、錄製中、工作階段列、配色、醒目提示，分割時還有工作區名稱與同步輸入。需要 App 正在執行。 |
+| `gloamux tabs` | `list`、`show`、`open`、`open-window`、`connect`、`local`、`select`、`rename`、`duplicate`、`close`、`disconnect`、`reconnect`、`restart`、`reset`、`clear-scrollback`、`signal`（`INT`、`TERM`、`HUP`、`QUIT`、`KILL`、`BREAK`）、`split`、`unsplit`、`workspace`（`status`、`rename NAME`、`session-bar on\|off`、`readonly on\|off`、`ungroup`、`close`）、`broadcast`、`multiexec`、`window`、`attach`、`read`、`send`、`run`、`paste-history`、`readonly`、`session-bar`、`timestamps`、`copy-mode`、`zmodem TAB_ID`（`status`、`receive` 接收等待中的 `sz` 檔案，每批須本人確認、`send PATH...` 回應 `rz`、`cancel`）、`log`、`record`、`encoding`、`integration`、`view`、`colors`、`highlights`（任一個給 `-` 就回到預設配色）。`connect USER@HOST[:PORT]` 也接受 `key=PATH`、`agent=on`（可擇一或並用），以及 `sessions options` 除了 `confirm` 和 `verify-owner` 以外的設定。`run TAB ''` 只按 Return。`show` 會列出終端選單勾選的狀態：時間戳記、複製模式、錄製中、工作階段列、配色、醒目提示，分割時還有工作區名稱與同步輸入。需要 App 正在執行。 |
 | `gloamux forwards` | `list`、`add`、`remove`（已存規則）；`live-list`、`start`、`stop`（執行中的轉發）。類型：`local`、`remote`、`dynamic`。 |
 | `gloamux commands` | `list`、`add`、`edit`、`remove`、`send`、`run`（常用指令）。 |
 | `gloamux triggers` | `list`、`add`、`edit`、`enable`、`disable`、`remove`。動作：`notify`、`sound`、`mark`。 |
@@ -995,7 +1024,7 @@ Gloamux 開著時，工作區指令會在 App 裡執行。等待 Touch ID 或主
 | `gloamux appearance` | `list`、`get`、`set THEME_ID`。 |
 | `gloamux settings` | `list`、`get`、`set`、`reset`。名稱見[設定一覽](#19-設定一覽)。 |
 | `gloamux layout` | `get`、`set default\|classic\|workbench`、`dropdown`（顯示或隱藏下拉視窗）。 |
-| `gloamux config` | `export PATH`、`import PATH`（先結束 Gloamux）。 |
+| `gloamux config` | `export PATH`、`import PATH`（先結束 Gloamux）。Plus 開啟時可用 `sync-status`、`sync-now`。 |
 | `gloamux mcp` | 透過 MCP 把允許的連線提供給 AI 代理。 |
 | `gloamux agents` | `status`（含每個連線的唯讀指令與終端機輸出設定）、`manual-output [SESSION]`（將一個連線或所有終端機改為僅手動分享；放寬要在 Gloamux 中設定）、`history`、`clear-history`、`review SESSION`（讓所有指令重新等待檢查；允許唯讀指令自動執行要在 Gloamux 中設定）、`revoke`、`off`。有 Plus 時另有：`changes`（AI 代理修改過的檔案，新的在前）、`diff ID`、`restore ID`（透過已連線的分頁把檔案改回去，或刪除 AI 代理新建的檔案；檔案之後又有變動時需加 `--force`）、`clear-changes`、`runs [TEXT]`（每次 AI 代理連接，新的在前，或只列出提到 TEXT 的）、`report RUN [PATH]`（輸出 JSON，或寫到 PATH：預設 Markdown，`.json` 路徑則為 JSON）、`clear-reports`、`grants`（目前有效的限時授權；授權要在 Gloamux 中給予）、`end-grant [ID]`（結束一個或全部）、`rules`（在 Gloamux 中設定）、`browser-off`（AI 代理不能再使用瀏覽器面板；`status` 會顯示目前是否允許，允許要在 Gloamux 中設定）、`browser-review`（代理在自己網頁上的操作恢復等候檢查）。 |
 | `gloamux vault` | `status`、`lock`。 |
@@ -1043,7 +1072,7 @@ gloamux feedback --category bug --area terminal --message '描述問題' --steps
 
 ### 說明與意見回饋
 
-**說明 › Gloamux 使用手冊**（⌘?）和指令面板的同名項目會在預設瀏覽器開啟 GitHub 上的手冊。繁體中文介面開啟繁中版，其他語言開啟英文版，可在頁首切換語言。
+**說明 › Gloamux 使用手冊**（⌘?）和指令面板的同名項目會在瀏覽器開啟隨 App 提供的離線手冊。繁體中文介面開啟繁中版，其他語言開啟英文版。可從頁首切換語言，或按 ⌘F 搜尋。
 
 **說明 › 傳送意見** 會開啟一個小視窗：選 1～5 顆星，想補充再寫幾句，按 **傳送**。**說明 › 回報問題** 會開啟另一個視窗：選擇問題類型（連線、終端、檔案傳輸、遠端桌面或其他），描述發生了什麼，並可選填重現步驟和方便回覆的 Email。指令面板也有這兩項。送出後，視窗會顯示感謝訊息。連不上服務時，寫的內容不會遺失：視窗會保留內容、說明是否已送出，並提供 **改用 Email**，以郵件 App 開啟預填好、寄給 support@gloamkit.net 的信。
 
@@ -1075,14 +1104,34 @@ Free 不需登入，離線也可用。在「設定」→「帳號」可以開始
 
 網購請妥善保管信中序號，免登入即可連網啟用。可選擇綁定一個帳號備份，遺失時可驗證購買信箱補發。App 內購買需登入，授權直接綁定帳號。換機前請在舊 Mac 解除啟用以釋出名額。簽章授權允許個人買斷最多離線 90 天，Team 最多 7 天且不超過席位效期。重新連網即可驗證。
 
+自 2.1.18 起，Gloamux 會在啟動時自動查驗序號，連網執行期間約每 5 分鐘再查一次。確認撤銷後，所有視窗會同步移除這組序號提供的權益。團隊成員身分、其他有效席位和剩餘試用期都會保留。
+
 輸入 Email，按「寄送驗證碼」，再輸入六位數驗證碼。若驗證完成後載入帳號失敗，按「重試」即可。方案價格區會並排顯示三種方案。視窗太窄時會改成每個方案一列。
 
-若登入後看到「兌換碼」，點開即可輸入，按 Return 送出。兌換會綁定目前登入的帳號。畫面顯示已儲存或無法確認結果時，先按「重新整理」查看權益，避免重複送出。舊版服務不提供此入口。
+在「帳號與訂閱」的 Gloamux Plus 區塊，輸入序號、授權金鑰或兌換碼，再按 Return 或「兌換」。網購序號可免登入啟用。優惠兌換碼會綁定目前帳號，請先登入。若無法確認結果，請先按「重新載入」查看權益，避免重複送出。
 
-預設版面的頂部切換器只有在帳號擁有至少一個有效團隊席位時才顯示「團隊」。只有個人買斷、試用或尚待接受的邀請時，請登入後從「設定 → 帳號 → 建立或加入團隊」進入。若正在查看團隊工作區時失去最後一個席位，視窗會回到終端。
+重新開啟 App 時，側欄會先顯示上次登入的名稱，並在背景確認帳號。若顯示「離線」，網路恢復後會自動重試，也能在帳號頁按「重試」。若登入已過期，請重新登入。
+
+上次有有效團隊席位時，頂部「團隊」會先保留位置，確認席位後才能使用。只有個人買斷、試用或尚待接受的邀請時，請登入後從「設定 → 帳號 → 建立或加入團隊」進入。若正在查看團隊工作區時失去最後一個席位，視窗會回到終端。
+
+支援自備 Team 的版本中，啟用 Plus＋Team 序號後，請登入並按「啟用 Team」，確認信箱後再綁定。舊版啟用紀錄可能顯示「綁定序號以啟用 Team」。每組序號只提供一個帳號的 Team 資格，其他人仍需受邀加入。
+
+團隊標題會分開顯示成員總數與團隊代付席位。受邀者若已自備有效的個人 Team 訂閱，或已綁定 Plus＋Team 序號，加入時不占代付席位。例如含擁有者在內有 5 人由團隊代付，另有 2 人自備資格，畫面會顯示 7 位成員、代付席位 **5 / 5**。其他團隊代付的席位不能帶過來。個人資格到期時，系統不會自動改由團隊付費。
+
+按「＋」可建立或加入另一個團隊，按團隊名稱即可切換。送出邀請後，可在「邀請」查看狀態、重新寄送或撤銷。成員較多時，可以用電子郵件搜尋。
 
 席位到期後，該團隊的資產就無法存取。個人買斷或其他有效席位仍可提供 Plus。連線恢復後按「重新載入」取得最新狀態。
 
-### 刪除雲端帳號前先移交團隊
+### 使用團隊連線（2.1.17）
 
-伺服器支援移交時，請從有效成員的選單移交擁有權。移交後你會成為管理員。如果團隊只有你一人，請先邀請接任者並等待對方加入。所有團隊都完成移交後才能刪帳。個人購買權益不會移交，僅綁定原帳號的舊版席位會在移交時失效。
+1. 在「團隊」選取團隊，按「團隊連線」即可使用整個終端機側邊欄。按標題右側的 **內收斜箭頭** 可縮回並同時顯示個人與團隊連線。此時團隊清單保持展開，按左側箭頭或標題即可收合。按右側同一位置的 **外展斜箭頭** 可再次放大。若有多個團隊，按團隊名稱或旁邊的 **切換** 選擇團隊。
+2. 搜尋或展開資料夾，按兩下連線或按 Return 開啟 SSH 或 SFTP。核對主機與連接埠，再用自己的帳號和本機登入方式連線。
+3. 按 **＋ → 新增個人資料夾**，或在資料夾上按右鍵建立子資料夾。拖曳連線或用「移至資料夾」整理。資料夾、排序與展開狀態依這台 Mac 的工作區、帳號和團隊分開保存，其他成員看不到。刪除個人資料夾會將內容移到上一層。若要移除所有人共用的連線，請由有管理權限的人到團隊工作區處理。
+4. 擁有者和管理員可用 **＋ → 新增共享連線**，或在個人連線管理按住 ⌘ 逐筆選取、按住 ⇧ 連續選取 SSH 或 SFTP 連線，再按右鍵選「分享給團隊」。加入多個團隊時，從右側子選單挑選有分享權限的團隊，不必先切換工作區。
+5. 確認團隊名稱和清單後送出。只分享名稱、通訊協定、主機及連接埠。相同項目會略過。若批次分享中斷，先重新整理目標團隊，再核對剩餘項目。個人連線的移動或刪除不會更動已分享的連線。
+
+### 重新命名、移交或刪除團隊
+
+擁有者可在「團隊」點 **⋯** 或右鍵點側邊欄的團隊名稱，選擇重新命名或刪除。改名不影響成員與連線。刪除會讓所有成員失去存取權，永久移除團隊共享資產和邀請，保留每台 Mac 的個人連線。若有其他成員，還需輸入完整團隊名稱。訂閱未結束或付款處理中時不能刪除。
+
+若要保留團隊，請從有效成員的選單移交擁有權。只有一人時，先邀請接任者並等對方加入。移交後你會成為管理員，個人購買權益不會移交，僅綁定原帳號的舊版席位會在移交時失效。刪除雲端帳號前須先處理所有擁有的團隊。

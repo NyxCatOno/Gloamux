@@ -12,6 +12,8 @@
 
 **[官网](https://gloamux.gloamkit.net/zh-cn/)** · [更新记录](https://gloamux.gloamkit.net/zh-cn/releases/)
 
+用 `gloamux history status` 检查日志，只导出需要的会话。Plus 可搜索命令响应，并通过 iCloud 加密同步个人连接与偏好设置。密码、密钥和日志不会同步。
+
 ![两个 SSH 会话和远程文件侧栏](images/workspace.png)
 
 ## 管理多台主机

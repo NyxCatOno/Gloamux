@@ -12,6 +12,8 @@ Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuen
 
 **[Sitio oficial](https://gloamux.gloamkit.net/es/)** · [Notas de versión](https://gloamux.gloamkit.net/es/releases/)
 
+Consulta el registro con `gloamux history status` y exporta solo las sesiones que necesites. Plus permite buscar respuestas y sincronizar conexiones personales y preferencias cifradas con iCloud. Se excluyen contraseñas, claves y registros.
+
 ![Dos terminales SSH y un panel de archivos remotos](images/workspace.png)
 
 ## Gestionar varios servidores

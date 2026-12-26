@@ -6,6 +6,8 @@
 
 This guide covers everything Gloamux does, in the order you are likely to need it. Menu, button, and setting names follow the English interface. The last sections provide menu, keyboard shortcut, settings, and command-line references.
 
+**Free and Plus 2.1.19** · Use `gloamux history status` to check the log and `gloamux history export report.json "deploy"` to export matching sessions. Plus adds response search and optional encrypted iCloud sync for personal connections, folders and selected preferences. Passwords, keys and logs stay out of that sync.
+
 ## Contents
 
 - [Install and first launch](#install-and-first-launch)
@@ -184,8 +186,9 @@ For a terminal on this Mac, choose **File › New local terminal** (⌘T). The *
 - The sort button next to **+** lists items in your custom order, **Name (ascending)**, or **Name (descending)**, with folders first. Dragging an item between rows while sorted by name keeps the order on screen as your custom order and switches to **Custom**, so the item stays where you dropped it.
 - **Search sessions** filters the tree. Searching for a folder lists everything inside it.
 - A dot after each visible saved host shows whether its SSH port answers. See [Safety](#11-safety).
+- Command-click to select or deselect individual sessions. Shift-click to select a range. Right-click a selected row to move the sessions, share eligible SSH or SFTP entries with a team, or delete the local entries after confirmation. Right-clicking an unselected row targets that row only. Leave folders out of a batch.
 
-The **+** menu offers **New folder**, **Save current connection**, **Other connection**, **Discover hosts**, **Import**, **Export all sessions**, **Expand all**, **Collapse all**, and **Paste at root**.
+Use **+** to create a folder or connection, save the current connection or discover hosts. The **⋯** menu contains sorting, import, export, expand, collapse and paste at root.
 
 Right-click a session for:
 
@@ -258,9 +261,9 @@ XQuartz's default DISPLAY (the launchd socket path) works as it is; no DISPLAY o
 
 ## 4. Passwords, keys, and the vault
 
-### Shared assets and local protection (in development)
+### Shared assets and local protection
 
-When your account service supports shared assets, select a team with a valid seat and choose Refresh under Shared assets. Members can read. Owners and admins can add, edit and delete. Confirm the team name before saving. SSH and SFTP entries share only the name, host and port. Commands and Runbooks share their full text, so remove secrets first. Personal connections are never uploaded automatically. Shared content is never applied or executed automatically. After a version conflict or network interruption, refresh before deciding whether to retry.
+Select a team with a valid seat. Newer builds load Shared assets automatically. Choose Refresh to see changes made by others. Members can read. Owners and admins can add, edit and delete. Confirm the team name before saving. SSH and SFTP entries share only the name, host and port. Commands and Runbooks share their full text, so remove secrets first. Personal connections are never uploaded automatically. Shared content is never applied or executed automatically. After a version conflict or network interruption, refresh before deciding whether to retry.
 
 In distribution builds, verify the fingerprint with an administrator before trusting an unverified host again. Open connections manually if an old tab layout cannot be verified. Locking the workspace cancels pending sign-ins and drops temporary passwords. Established connections can stay open.
 
@@ -337,6 +340,12 @@ Local zsh reports each prompt, command, exit status, and folder. For bash, zsh o
 ⌘F searches the terminal and its scrollback as plain text or a regular expression and highlights every match. ⌘G and ⇧⌘G step through them.
 
 ### Session Log page
+
+Release builds encrypt each Session Log entry with a key held in the local Mac Keychain for that workspace. Opening a workspace converts older records in place. Verify access on the original Mac at the original path before moving anything. Keep the original file if a save or verification warning appears. Older copies may still be readable. Settings backup and personal sync exclude this history.
+
+Each CLI history operation requires approval. Save exported text, JSON, CSV and optional terminal .log files in a private folder outside sync services. Anyone with file access can read them. Screen recordings and approved screenshots can contain visible secrets.
+
+For Plus background jobs, use variables already set on the server. A recognized secret in the command stops submission. Server output may still contain secrets. Seven days after a new job ends or is confirmed lost, the next check, read or job start removes its remote command and output. Cleanup requires another connection. Local Session Log records keep their usual retention.
 
 - Open it with **Session Log** in the Default toolbar, the Classic toolbar, or the Workbench ribbon, from the **Terminal** menu or the command palette, or by right-clicking a saved session, which shows only records that match its name.
 - It lists every connection: when, where, through which jump hosts or proxy, and how it ended. Select one to see what happened in it, in order:
@@ -553,6 +562,18 @@ Programs can copy to your clipboard with OSC 52 only after you turn on **Let pro
 
 ## 12. Import, export, and backup
 
+### Encrypted iCloud sync (Plus)
+
+1. Enable iCloud Drive on both Macs with the same Apple Account. In **Settings → General → Encrypted iCloud sync**, choose **Set up → First Mac**. Save the generated key in a secure place, confirm and enable sync. Wait for the upload to finish.
+2. On the other Mac, choose **Another Mac** and enter the same key. Choosing First Mac again creates a separate set. Your personal catalog merges by ID. Synced preferences initially follow the first Mac.
+3. While the workspace is unlocked and Plus is active, the app checks every 30 seconds. Choose **Sync now** to check immediately. Changes and deletions propagate. If both Macs changed the same item offline, choose which edits to keep. For duplicate names or incompatible local settings, fix the affected entries and retry. Back up first if both Macs already have catalogs.
+
+Sync includes folder hierarchy, ordering, environment tags, connection destinations and usernames, the theme, app text size, terminal font, cursor, spacing, opacity, contrast, ligatures, ambiguous character width, bell and Dock bounce. Serial ports, proxy or jump routes, gateway desktops and session-key connections stay local. Passwords, vault data, SSH keys and agents, trust decisions, startup commands, local paths and Team data are excluded. Add credentials on each Mac. Avoid putting secrets in names.
+
+**Turn off** removes the sync key from this Mac and leaves the local catalog and encrypted files in iCloud Drive. Keep your key. Gloamux cannot recover it. Sync is optional and does not replace a backup.
+
+With the app open, use `gloamux config sync-status` or `gloamux config sync-now`. Setup and conflict choices stay in Settings. Never put a sync key in the command line.
+
 ### Import sessions
 
 Choose **Import sessions** from the toolbar's **New connection** menu, or **Import** in the tree's **+** menu. Gloamux shows a preview first.
@@ -578,7 +599,7 @@ CSV columns: `host` (required), and optionally `folder` (for example `Team/Prod`
 
 **Settings › General › All settings › Export** saves sessions with their accounts, quick commands, triggers, runbooks, host keys, the theme, the layout, settings, and the password vault in one `.gloamuxconfig` file, with a `.sha256` file next to it.
 
-The app asks you to confirm a backup password. Keep it separately from the vault master password. Older backups still open. With the app closed, use `gloamux config export PATH --password-stdin` or `gloamux config import PATH --password-stdin` and supply one line over standard input. Without the flag CLI exports use the old format and leave settings outside the vault readable.
+The app asks you to confirm a backup password. Keep it separately from the vault master password. Older backups still open. With the app closed, use `gloamux config export PATH --password-stdin` or `gloamux config import PATH --password-stdin` and supply one line over standard input. The CLI encrypts by default and prompts for a hidden password in a terminal. Use `--plaintext` only for a deliberately readable backup. For a legacy restore, use `config import PATH --plaintext` to review the source and changed categories, then add `--confirm-restore` to apply it.
 
 - The vault stays sealed under its master password, which is not in the file. Passwords remembered on this Mac are not included.
 - **Import** checks the file against its `.sha256`, replaces all of these, and restarts Gloamux. The previous ones are kept in the `Backups` folder of Gloamux's data folder first.
@@ -723,7 +744,7 @@ The queue shows the oldest request first and includes browser requests. Move wit
 
 **File Changes & 3-Tier Rollback** (Plus), in **Settings › Agents › Activity**, **Reports**, and the **Agent Control Center** timeline, let you roll back past AI agent edits and commands even after many subsequent commands ran:
 
-- **Tier 1 — Exact File Snapshots**: Gloamux keeps the latest 500 pre-change copies in the workspace folder (readable only by your account, excluded from backups)—both for `propose_file_edit` and automatically captured pre-flight before file-mutating shell commands (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm` of concrete files, `touch`, `truncate`). Clicking **Compare Now** or **Restore** on a modified file shows the exact diff between the live server file now and the earlier snapshot; **Rollback Run** restores every distinct file touched in an agent run in reverse order.
+- **Tier 1 — Exact File Snapshots** keeps encrypted copies for `propose_file_edit` and supported shell operations (`>`, `>>`, `tee`, `sed -i`, `cp`, `mv`, `rm` on individual files, `touch`, `truncate`). Gloamux keeps up to 500 snapshots and prunes entries aged 90 days on load and append. Settings backups exclude snapshots. **Compare Now** and **Restore** mask recognized secrets in the preview. Restoration uses the original bytes and stops if authentication fails. **Rollback Run** restores each distinct file in reverse order.
 - **Tier 2 — Pre-Captured Inverse Commands**: Before standard reversible commands run (`chmod` recording prior octal mode, `systemctl start/stop/enable/disable` checking prior state, `mkdir`, `mv`, `ln -s`, `docker`/`podman` start/stop/compose, `apt`/`pip`/`npm`/`brew` install), Gloamux saves the exact inverse command alongside the run entry and scans all later commands on the same session to highlight overlapping conflicts.
 - **Tier 3 — Local Apple Intelligence Rollback Planner**: For arbitrary historical commands without an exact snapshot or inverse, **Draft with Apple Intelligence** inspects the command, its redacted output, and subsequent commands locally on this Mac to propose editable rollback steps—or honestly flags the action as **Irreversible** (such as unbacked-up recursive deletion, database drops, or external HTTP writes) instead of inventing unsafe commands. Rollback shell commands never run automatically; you always review and click **Run Rollback** (`gloamux agents rollback-list`, `rollback-plan ENTRY_ID [--ai]`, `rollback-run RUN_ID [--force]`).
 
@@ -750,6 +771,8 @@ A file that cannot be read is never written over. Repair it and choose **Retry**
 ## 16. Updates
 
 Choose **Gloamux › About Gloamux** to see the running copy’s version, build, installation path and update status. If **Check for Updates** is dimmed, About explains why. The release lets you turn on **Check for updates automatically** in **Settings › General**.
+
+Choose **Gloamux › Check for Updates** to go straight to the latest version supported by your Mac and license, even if you missed several releases. Choose it again while an offer is open to check for a newer release. Downloads and installations already in progress continue.
 
 [Download Gloamux for Mac](https://updates.gloamux.gloamkit.net/Gloamux.dmg). Automatic and manual updates use AWS CloudFront. If it is unavailable, try again later. FTPS file transfers remain available.
 
@@ -897,7 +920,7 @@ The settings are grouped under **New tabs**, **Shell integration**, **SSH connec
 | **Bounce the Dock icon on the bell** (`terminal.bell-bounces-dock`) | While Gloamux is in the background. On by default. |
 | **Ambiguous-width characters are wide** (`terminal.ambiguous-wide`) | Greek, Cyrillic, box drawing, and symbols such as ① take two cells, as many Chinese, Japanese, and Korean servers expect. Applies to new terminals. |
 | **Show inline images** (`terminal.inline-images`) | Sixel, iTerm2, and kitty inline images. When it is off, programs that ask whether kitty graphics work get no answer. On by default. Applies to new terminals. |
-| **ZMODEM file transfer** (`terminal.zmodem`) | Starts a transfer when `sz` or `rz` runs on the server. On by default. |
+| **ZMODEM file transfer** (`terminal.zmodem`) | Detects `sz` and `rz` by default. Approve each incoming batch of up to 32 files, 256 MiB per file and 512 MiB total. |
 | **Save received files in** (`terminal.zmodem-folder`) | Where files from `sz` go. Downloads unless set. |
 | **Word characters** (`terminal.word-characters`) | Characters that double-click keeps inside a word, besides letters and digits. Default `/-+\~_.`. |
 | **Copy on select** (`terminal.copy-on-select`) | Copies text as soon as you select it. |
@@ -965,6 +988,8 @@ See [AI agents](#15-ai-agents-mcp).
 
 ## 20. Command-line reference
 
+While the app is open, the Mac owner approves each CLI operation for five minutes, scoped to the workspace and the process that launched the CLI. For example, approving `tabs read` permits reading tabs in this workspace. Sending input requires separate approval. Choose **Window → Revoke CLI access** or lock the workspace to end access immediately. MCP uses the agent review rules. Check the connection ID beside the name when granting temporary access to one agent. Reconnecting requires a new grant.
+
 `Gloamux.app` includes the `gloamux` command, and `gloam` as a short name for it. Add it to your path:
 
 ```sh
@@ -975,18 +1000,22 @@ Workspace commands take `--workspace PATH` to use a separate Gloamux workspace. 
 
 While Gloamux is open, workspace commands run in the app. A command that waits for Touch ID or a host search does not hold up other commands. If Gloamux does not pick a command up within 20 seconds, the command is withdrawn and did not run, so it is safe to retry. If Gloamux picked it up but has not answered after 5 minutes, or quits while running it, the command says so and is not retried; check whether it took effect first. A setting that waits for Touch ID is not saved if the session changed during the wait; run the command again.
 
+Use `gloamux history status` to check whether the log is readable and whether Gloamux has reported a storage problem. To export matching sessions, use `gloamux history export results.json "deploy"`. CSV gives summaries. JSON includes all recorded events for each match, including saved responses with Plus. Keep exported files private.
+
+With Plus, add `--search-output` to `history list` or `history export` to include command responses in a text search. For example, `gloamux history list 20 "permission denied" --search-output` returns summaries without printing the responses. Use `--semantic` for a search by meaning. Choose one search mode per command.
+
 | Command | Operations |
 |---|---|
 | `gloamux feedback` | Submit general feedback or a problem report. `--rating 1..5`, `--message TEXT` or `--message-stdin`, `--category feedback\|bug\|feature\|other`, `--area AREA`, `--steps TEXT`, optional `--email ADDRESS`, `--dry-run`. |
 | `gloamux ssh SESSION` | Opens a saved SSH session's shell in this terminal and exits with the remote shell's status. Options: `--password-stdin`, `--vault-password-stdin`, `--host-key FINGERPRINT`, `--interactive`. |
 | `gloamux files OP --session S` | `ls`, `pwd`, `stat`, `get`, `put`, `mkdir`, `mv`, `rm`, `rmdir`, `chmod`. Options: `--protocol sftp\|scp\|ftp\|ftps`, `--recursive`, `--overwrite`, `--resume`, `--allow-plain-ftp`, `--json`, and the sign-in options of `ssh`. Ctrl-C removes the partial file. |
 | `gloamux sftp SESSION` | Signs in once and reads `sftp` commands (`ls`, `cd`, `get`, `put`, `mkdir`, `rename`, `rm`, `chmod`, and more) from the terminal or standard input. Also takes `sftp` options with a host, or a whole pasted command with `--command FILE\|-`. Options: `--password-stdin` (the password or session key), `--vault-password-stdin`, `--host-key FINGERPRINT`, `--overwrite`. |
-| `gloamux history` | `list [COUNT [SEARCH]]`, `show`, `log ID PATH`, `export PATH.csv\|PATH.json`, `remove`, `clear`. |
-| `gloamux sessions` | `list`, `show`, `mkdir`, `add`, `edit`, `options` (as from the form, `add` starts a session with `confirm` on; turn it off with `confirm=off`, which asks for Touch ID in Gloamux; with `agent=on`, a key file and the SSH agent are both tried, as with the form's SSH agent box), `add-other`, `edit-other`, `serial-ports`, `rename`, `move`, `remove`, `env`, `auth`, `cert` (an FTPS certificate fingerprint, or `-` to forget it), `from-sftp`, `import`, `export`. |
+| `gloamux history` | `status`, `list [COUNT [SEARCH]]`, `show`, `log ID PATH`, `export PATH.csv\|PATH.json [SEARCH]`, `remove`, `clear`. |
+| `gloamux sessions` | `list`, `show`, `mkdir`, `add`, `edit`, `options` (`confirm` defaults to on. For saved SSH, FTP and FTPS sessions, `verify-owner=on` requires macOS verification even with an unlocked vault. Changing either setting requires Touch ID or the Mac password in Gloamux. With `agent=on`, SSH tries both the key file and the SSH agent.), `add-other`, `edit-other`, `serial-ports`, `rename`, `move`, `remove`, `env`, `auth`, `cert` (an FTPS certificate fingerprint, or `-` to forget it), `from-sftp`, `import`, `export`. |
 | `gloamux hosts` | `list`, `history`, `clear-history`, `trust`, `replace`, `remove`, `export` (as `known_hosts`), `discover bonjour\|tailscale\|aws`. |
 | `gloamux web` | The [browser panel](#browser-panel): `show [URL]`, `hide`, `list`, `open URL` (a new page), `private [URL]` (a private page), `select PAGE`, `close PAGE`, `status PAGE`, `go PAGE URL`, `back PAGE`, `forward PAGE`, `reload PAGE`, `stop PAGE`, `zoom PAGE PERCENT` (50 to 300), `external PAGE`, `find PAGE [TEXT [next\|previous]]` (no TEXT closes the find bar), `print PAGE` (the print panel), `pdf PAGE PATH`, `screenshot PAGE PATH [visible\|whole]`, `device PAGE fit\|phone\|small-phone\|tablet\|laptop\|rotate\|WIDTHxHEIGHT`, `appearance PAGE auto\|light\|dark`, `trust PAGE SHA256`, `refuse PAGE`, `history [TEXT]`, `remove-history ID`, `clear-history [hour\|today\|all]`, `bookmarks [TEXT]`, `bookmark PAGE`, `unbookmark ID`, `downloads`, `cancel-download ID`, `clear-downloads [hour\|today\|all]`, and `clear-data [hour\|today\|all]`. PAGE is `current` or a page ID from `list`. Needs the running app. |
 | `gloamux servers` | The browser panel's [servers](#servers): `list [FOLDER]` (those saved in Gloamux and the project's, from FOLDER or the folder of the app's selected local terminal), `add NAME FOLDER PORT COMMAND [--path PATH]`, `add-remote NAME SESSION PORT [--path PATH]`, `edit SERVER name\|port\|path\|folder\|command\|connection VALUE` (`path -` removes the path), and `remove SERVER`. With the running app: `start SERVER [FOLDER]` (waits up to a minute for the port, then opens the page), `stop SERVER`, `open SERVER`, and `output SERVER [LINES]` (the last lines of its terminal, 100 by default). A project's servers are changed in its `.claude/launch.json`. |
-| `gloamux tabs` | `list`, `show`, `open`, `open-window`, `connect`, `local`, `select`, `rename`, `duplicate`, `close`, `disconnect`, `reconnect`, `restart`, `reset`, `clear-scrollback`, `signal` (`INT`, `TERM`, `HUP`, `QUIT`, `KILL`, `BREAK`), `split`, `unsplit`, `workspace` (`status`, `rename NAME`, `session-bar on\|off`, `readonly on\|off`, `ungroup`, `close`), `broadcast`, `multiexec`, `window`, `attach`, `read`, `send`, `run`, `paste-history`, `readonly`, `session-bar`, `timestamps`, `copy-mode`, `zmodem` (`status`, `send PATH...` to answer `rz`, `cancel`), `log`, `record`, `encoding`, `integration`, `view`, `colors`, `highlights` (`-` for either goes back to the default colors). `connect USER@HOST[:PORT]` also takes `key=PATH`, `agent=on` (either or both) and the settings of `sessions options` except `confirm`. `run TAB ''` presses Return alone. `show` includes what the Terminal menu shows checked: timestamps, copy mode, recording, session bar, colors, highlight set, and workspace name and broadcast for a split. Needs the running app. |
+| `gloamux tabs` | `list`, `show`, `open`, `open-window`, `connect`, `local`, `select`, `rename`, `duplicate`, `close`, `disconnect`, `reconnect`, `restart`, `reset`, `clear-scrollback`, `signal` (`INT`, `TERM`, `HUP`, `QUIT`, `KILL`, `BREAK`), `split`, `unsplit`, `workspace` (`status`, `rename NAME`, `session-bar on\|off`, `readonly on\|off`, `ungroup`, `close`), `broadcast`, `multiexec`, `window`, `attach`, `read`, `send`, `run`, `paste-history`, `readonly`, `session-bar`, `timestamps`, `copy-mode`, `zmodem TAB_ID` (`status`, `receive` for a pending `sz` batch with owner approval each time, `send PATH...` to answer `rz`, `cancel`), `log`, `record`, `encoding`, `integration`, `view`, `colors`, `highlights` (`-` for either goes back to the default colors). `connect USER@HOST[:PORT]` also takes `key=PATH`, `agent=on` (either or both) and the settings of `sessions options` except `confirm` and `verify-owner`. `run TAB ''` presses Return alone. `show` includes what the Terminal menu shows checked: timestamps, copy mode, recording, session bar, colors, highlight set, and workspace name and broadcast for a split. Needs the running app. |
 | `gloamux forwards` | `list`, `add`, `remove` (saved rules); `live-list`, `start`, `stop` (running forwards). Kinds: `local`, `remote`, `dynamic`. |
 | `gloamux commands` | `list`, `add`, `edit`, `remove`, `send`, `run` (quick commands). |
 | `gloamux triggers` | `list`, `add`, `edit`, `enable`, `disable`, `remove`. Actions: `notify`, `sound`, `mark`. |
@@ -996,7 +1025,7 @@ While Gloamux is open, workspace commands run in the app. A command that waits f
 | `gloamux appearance` | `list`, `get`, `set THEME_ID`. |
 | `gloamux settings` | `list`, `get`, `set`, `reset`. Names are in the [settings reference](#19-settings-reference). |
 | `gloamux layout` | `get`, `set default\|classic\|workbench`, `dropdown` (shows or hides the dropdown window). |
-| `gloamux config` | `export PATH`, `import PATH` (quit Gloamux first). |
+| `gloamux config` | `export PATH`, `import PATH` (quit Gloamux first). With Plus open, `sync-status`, `sync-now`. |
 | `gloamux mcp` | Serves allowed sessions to an AI agent over MCP. |
 | `gloamux agents` | `status` (with each session's read-only and terminal output settings), `manual-output [SESSION]` (a session's terminal, or every one, is shared by hand only; more is allowed in Gloamux), `history`, `clear-history`, `review SESSION` (every command waits for review again; letting read-only commands run is set in Gloamux), `revoke`, `off`. With Plus: `changes` (files agents changed, newest first), `diff ID`, `restore ID` (puts the file back, or removes a file the agent created, over a connected tab; a file that changed again since needs `--force`), `clear-changes`, `runs [TEXT]` (each agent connection, newest first, or those that mention TEXT), `report RUN [PATH]` (as JSON, or written to PATH as Markdown, or JSON for a `.json` path), `clear-reports`, `grants` (time-limited permissions in force; they are given in Gloamux), `end-grant [ID]` (one, or all), `rules` (set in Gloamux), `browser-off` (agents can no longer use the browser panel; `status` shows whether they can, which is allowed in Gloamux), `browser-review` (actions on agents' own pages wait for review again). |
 | `gloamux vault` | `status`, `lock`. |
@@ -1044,7 +1073,7 @@ gloamux feedback --category bug --area terminal --message 'Describe the problem'
 
 ### Help and feedback
 
-**Help › Gloamux Help** (⌘?) and the matching command palette item open this guide on GitHub in your default browser. The Traditional Chinese interface opens the Chinese edition. Other languages open English. Use the links at the top to switch languages.
+**Help › Gloamux Help** (⌘?) and the matching command palette item open the manual bundled with this app in your browser. It works offline. The Traditional Chinese interface opens the Chinese edition. Other languages open English. Use the links at the top to switch languages or press ⌘F to search.
 
 **Help › Send Feedback** opens a small window: choose one to five stars, add a comment if you like, and press **Send**. **Help › Report Problem** opens another: choose the problem type (connection, terminal, file transfer, remote desktop, or something else), describe what happened, and optionally add the steps to reproduce it and an email address for a reply. The command palette has both. After sending, the window thanks you for the feedback. If the service cannot be reached, nothing is lost: the window keeps what you wrote, says whether anything was sent, and offers **Email Instead**, which opens a prefilled message to support@gloamkit.net in your mail app.
 
@@ -1076,14 +1105,34 @@ Free works offline without signing in. In Settings → Account, start a 30-day P
 
 For a web purchase, keep the serial sent by email. Activate it online without signing in. You can link it to one account for backup, or verify your purchase email to replace a lost serial. An in-app purchase requires sign-in and is linked directly to the account. Deactivate on the old Mac to free a slot. A local signed license allows offline use for up to 90 days for personal purchases or 7 days for Team, subject to seat expiration. Reconnect to refresh.
 
+Starting with 2.1.18, Gloamux checks for revoked serials when it starts and about every five minutes while running online. Once confirmed, all windows lose the rights supplied by that serial. Team membership, independent paid seats and any remaining trial stay intact.
+
 Enter your email, choose Send code, then enter the six-digit code. If your account fails to load after verification, choose Retry. The three plan prices appear side by side, or one per row in a narrow window.
 
-If you see **Redeem code** after signing in, open it, enter the code and press Return. The code applies to the signed-in account. If the result is uncertain or the change was saved but the plan did not update, choose **Refresh** before trying again. Older services do not offer this action.
+In **Account & Subscription**, enter your serial, license key or promo code in the same field under **Gloamux Plus**. Press Return or choose **Redeem**. You can activate a web purchase without signing in. Sign in before redeeming a promo code so it applies to the right account. If the result is uncertain, choose **Refresh** before trying again.
 
-In the default layout, the top switcher shows Team only when you have at least one valid team seat. If you have only a personal purchase, a trial or a pending invitation, sign in and use Settings → Account → Create or join a team. Losing the last seat while viewing Team returns that window to Terminal.
+When you reopen Gloamux, the sidebar keeps your last sign-in name while the app checks your account in the background. If you see **Offline**, Gloamux retries when the network returns. You can also choose **Retry** in Account. Sign in again if your session has expired.
+
+If you had an active seat, Team keeps its place in the top switcher and becomes available once your seat is verified. If you have only a personal purchase, a trial or a pending invitation, sign in and use Settings → Account → Create or join a team. Losing the last seat while viewing Team returns that window to Terminal.
+
+On versions with individual Team seats, sign in after activating a Plus + Team serial and choose **Activate Team**. Confirm the email address before linking. This assigns the Team qualification to one account. An older activation may show **Link license for Team**. A linked license does not add other people to a team.
+
+The Team header separates the member count from team-paid seats. An invited member who already has an eligible individual Team plan or a linked Plus + Team license joins without using a team-paid seat. For example, a team with five sponsored members including the owner and two members with their own plans shows seven members and **5 / 5** team-paid seats. A seat paid for by another team does not transfer. If an individual plan expires, the team is not billed automatically.
+
+Use **+** to create or join another team. Choose the team name to switch teams. After an invitation is sent, **Invitations** shows its status and offers resend and revoke actions. Larger teams can search the member list by email.
 
 When a seat expires, you lose access to that team's assets. A personal purchase or another valid seat keeps Plus available. Choose Reload after reconnecting to refresh your access.
 
-### Transfer a team before deleting a cloud account
+### Use Team Sessions (2.1.17)
 
-On servers supporting transfers, open the active member’s menu and choose **Transfer ownership**. You become an admin. A sole owner must invite a successor first. Transfer every team before deleting your account. Personal purchases stay with their account and legacy seats backed only by that account expire on transfer.
+1. In **Team**, choose **Team Sessions** to use the full Terminal sidebar. Click the inward diagonal arrows to restore the combined sidebar. The team list stays open. Click the left chevron or title to collapse the list, or click the outward diagonal arrows in the same spot on the right to use the full sidebar again. If you have multiple teams, click the team name or **Switch** to choose another team.
+2. Search or expand folders. Double-click an SSH or SFTP session or press Return. Check the host and port, then connect with your own username and local authentication method.
+3. Choose **+ → New personal folder** or right-click a folder to nest another one. Drag sessions or choose **Move to folder**. Your folders, sort order and expansion state are private to this workspace, account and team on this Mac. Deleting a folder moves its contents up one level. Owners and admins can remove a shared session for everyone in Team Workspace.
+4. Owners and admins can choose **+ → Add shared session**. To share saved SSH or SFTP sessions, Command-click individual entries or Shift-click a range in Session Manager. Right-click and choose **Share with team**. If you belong to multiple teams, the submenu lists the teams you can share with. Your active team stays selected.
+5. Review the destination and entries before sharing. Members receive only the name, protocol, host and port. Identical entries are skipped. If a batch stops, refresh the destination and check which items remain before retrying. Moving or deleting personal sessions leaves shared copies intact.
+
+### Rename, transfer or delete a team
+
+Owners can use **…** in Team or right-click the team in the sidebar to rename or delete it. Renaming keeps existing members and connections. Deleting revokes access for everyone and permanently removes shared assets and invitations. Personal sessions stay on each Mac. With other members present, type the complete team name to confirm. Active subscriptions and pending checkouts block deletion.
+
+To keep the team, choose **Transfer ownership** from an active member’s menu. If you are alone, invite a successor and wait for them to join. You become an admin. Personal purchases stay with their account and legacy seats backed only by that account expire on transfer. Resolve ownership of all teams before deleting your cloud account.
