@@ -11,8 +11,9 @@
 !/public-profile/README.es.md
 !/public-profile/images/
 /public-profile/images/*
-!/public-profile/images/workspace.png
-!/public-profile/images/review.png
+!/public-profile/images/ssh-workspace-2.1.19.png
+!/public-profile/images/command-review-2.1.19.png
+!/public-profile/images/session-log-2.1.19.png
 
 !/docs/
 /docs/*

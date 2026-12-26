@@ -12,9 +12,7 @@
 
 **[公式サイト](https://gloamux.gloamkit.net/ja/)** · [リリースノート](https://gloamux.gloamkit.net/ja/releases/)
 
-`gloamux history status` でログを確認し、必要なセッションだけを書き出せます。Plus ではコマンド出力の検索と、個人の接続や設定の暗号化された iCloud 同期も利用できます。パスワード、鍵、ログは同期しません。
-
-![2 つの SSH 端末とリモートファイルの一覧](images/workspace.png)
+![web-01 の nginx の状態と web-02 のアクセスログを左右に表示](images/ssh-workspace-2.1.19.png)
 
 ## 複数のホストを管理する
 
@@ -22,11 +20,17 @@
 - 単一ファイルはサイドバーから、フォルダは 2 ペインの転送画面からアップロードできます。
 - RDP と VNC はタブで開きます。直接接続のほか、保存した SSH 踏み台経由でも接続できます。
 
+## セッションログの検索
+
+`gloamux history status` でログを確認し、必要なセッションだけを書き出せます。Plus ではコマンド出力の検索と、個人の接続や設定の暗号化された iCloud 同期も利用できます。パスワード、鍵、ログは同期しません。
+
+![Plus で保存したコマンド出力からバージョン番号を検索](images/session-log-2.1.19.png)
+
 ## AI のコマンドを確認する
 
 Free では CLI を利用でき、許可したセッションで MCP のコマンドを個別に確認できます。Plus では下図の管理センター、環境別ルール、ファイル復元用のスナップショットも使えます。
 
-![Plus 管理センターの承認待ちコマンドと操作履歴](images/review.png)
+![Plus で承認待ちの 3 件のコマンドと nginx の再読み込みによる影響を確認](images/command-review-2.1.19.png)
 
 ## ガイド
 

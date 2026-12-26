@@ -12,9 +12,7 @@ Start a free 30-day Plus trial in **Settings → Account**. No account or card r
 
 **[Website](https://gloamux.gloamkit.net/)** · [Release notes](https://gloamux.gloamkit.net/releases/)
 
-Check Session Log with `gloamux history status` and export just the sessions you need. Plus adds command response search and optional encrypted iCloud sync for personal connections and preferences. Passwords, keys and logs stay out of sync.
-
-![Two SSH sessions and a remote file browser](public-profile/images/workspace.png)
+![Two SSH terminals showing nginx status on web-01 and the access log on web-02](public-profile/images/ssh-workspace-2.1.19.png)
 
 ## Working with servers
 
@@ -22,11 +20,17 @@ Check Session Log with `gloamux history status` and export just the sessions you
 - Use the file sidebar for one upload, or open the two-pane transfer queue for a folder.
 - Open RDP and VNC desktops in tabs, directly or through a saved SSH jump host.
 
+## Searching the Session Log
+
+Check Session Log with `gloamux history status` and export just the sessions you need. Plus adds command response search and optional encrypted iCloud sync for personal connections and preferences. Passwords, keys and logs stay out of sync.
+
+![Finding a version number in saved command responses in Plus](public-profile/images/session-log-2.1.19.png)
+
 ## Reviewing AI commands
 
 Free includes the CLI and per-command MCP review for allowed sessions. Plus adds the Agent Control Center shown below, rules by environment and file snapshots for rollback.
 
-![A command awaiting approval and the activity timeline in Plus](public-profile/images/review.png)
+![Three pending commands in Plus, with the effect of reloading nginx shown before approval](public-profile/images/command-review-2.1.19.png)
 
 ## Guides
 

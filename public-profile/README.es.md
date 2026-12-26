@@ -12,9 +12,7 @@ Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuen
 
 **[Sitio oficial](https://gloamux.gloamkit.net/es/)** · [Notas de versión](https://gloamux.gloamkit.net/es/releases/)
 
-Consulta el registro con `gloamux history status` y exporta solo las sesiones que necesites. Plus permite buscar respuestas y sincronizar conexiones personales y preferencias cifradas con iCloud. Se excluyen contraseñas, claves y registros.
-
-![Dos terminales SSH y un panel de archivos remotos](images/workspace.png)
+![Estado de nginx en web-01 junto al registro de acceso de web-02](images/ssh-workspace-2.1.19.png)
 
 ## Gestionar varios servidores
 
@@ -22,11 +20,17 @@ Consulta el registro con `gloamux history status` y exporta solo las sesiones qu
 - Sube un archivo desde el panel lateral o usa la cola de transferencia de dos paneles para una carpeta.
 - Abre RDP y VNC en pestañas, directamente o a través de un servidor de salto SSH guardado.
 
+## Buscar en el registro de sesiones
+
+Consulta el registro con `gloamux history status` y exporta solo las sesiones que necesites. Plus permite buscar respuestas y sincronizar conexiones personales y preferencias cifradas con iCloud. Se excluyen contraseñas, claves y registros.
+
+![Búsqueda de una versión en las respuestas guardadas en Plus](images/session-log-2.1.19.png)
+
 ## Revisar comandos de IA
 
 Free incluye la CLI y la revisión individual de comandos MCP en las sesiones autorizadas. Plus añade el centro de control de la imagen, reglas por entorno e instantáneas para restaurar archivos.
 
-![Comando pendiente de aprobación e historial de actividad en Plus](images/review.png)
+![Tres comandos pendientes y el efecto de recargar nginx antes de aprobarlo en Plus](images/command-review-2.1.19.png)
 
 ## Guías
 

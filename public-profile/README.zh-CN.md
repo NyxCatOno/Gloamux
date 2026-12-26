@@ -12,9 +12,7 @@
 
 **[官网](https://gloamux.gloamkit.net/zh-cn/)** · [更新记录](https://gloamux.gloamkit.net/zh-cn/releases/)
 
-用 `gloamux history status` 检查日志，只导出需要的会话。Plus 可搜索命令响应，并通过 iCloud 加密同步个人连接与偏好设置。密码、密钥和日志不会同步。
-
-![两个 SSH 会话和远程文件侧栏](images/workspace.png)
+![并排检查 web-01 的 nginx 状态和 web-02 的访问日志](images/ssh-workspace-2.1.19.png)
 
 ## 管理多台主机
 
@@ -22,11 +20,17 @@
 - 单个文件可从侧栏上传，整个文件夹则可以用双栏传输队列。
 - 在标签页中直接连接 RDP 和 VNC，也能通过已保存的 SSH 跳板机连接。
 
+## 搜索连接日志
+
+用 `gloamux history status` 检查日志，只导出需要的会话。Plus 可搜索命令响应，并通过 iCloud 加密同步个人连接与偏好设置。密码、密钥和日志不会同步。
+
+![在 Plus 搜索已保存的命令响应，查找版本号](images/session-log-2.1.19.png)
+
 ## 审核 AI 代理命令
 
 Free 包含 CLI，可逐条审核 MCP 代理对允许访问的会话提出的命令。Plus 还提供下图中的代理控制中心、环境规则和可还原的文件快照。
 
-![Plus 控制中心的待批准命令和活动时间轴](images/review.png)
+![Plus 显示三条待审核命令，批准前可查看重新加载 nginx 的影响](images/command-review-2.1.19.png)
 
 ## 使用指南
 
