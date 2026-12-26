@@ -6,7 +6,7 @@
 
 Open two SSH terminals side by side, browse files on the selected server and switch to a Windows desktop without leaving the workspace. Gloamux runs on macOS 14 or later.
 
-**[Download for Mac · 2.1.18](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Download for Mac · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 Start a free 30-day Plus trial in **Settings → Account**. No account or card required. Keep using Free after the trial.
 
