@@ -6,7 +6,7 @@
 
 2 つの SSH 端末を並べ、選択中のサーバーのファイルを確認し、同じワークスペース内で Windows デスクトップに切り替えられます。macOS 14 以降に対応しています。
 
-**[Mac 版を無料でダウンロード · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Mac 版を無料でダウンロード · 2.1.20](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 設定やショートカットを検索し、アップロード前に内容を確認できます。端末の出力は前回の位置から読み続けられます。
 

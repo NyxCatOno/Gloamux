@@ -6,7 +6,7 @@
 
 並排開啟兩個 SSH 終端機，查看目前主機的檔案，再切到同一個工作區裡的 Windows 桌面。Gloamux 支援 macOS 14 以上版本。
 
-**[免費下載 Mac 版 · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[免費下載 Mac 版 · 2.1.20](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 搜尋設定與快捷鍵、預覽上傳內容，切換分頁後也能接著閱讀終端機輸出。
 
