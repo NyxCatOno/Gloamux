@@ -6,7 +6,9 @@
 
 Esta guía explica cómo usar Gloamux desde la primera conexión. Al final encontrarás referencias de los menús, los atajos de teclado, los ajustes y los comandos.
 
-**Free y Plus 2.1.19** · Use `gloamux history status` para comprobar el registro y `gloamux history export report.json "deploy"` para exportar las sesiones que coincidan. Plus permite buscar respuestas y sincronizar conexiones personales, carpetas y algunos ajustes de forma cifrada mediante iCloud. Las contraseñas, claves y registros quedan excluidos.
+**Free y Plus 2.1.20** · Busca ajustes y atajos, revisa las cargas y retoma la lectura en la terminal. Revisa la lista de archivos antes de subirlos y filtra la cola de transferencias.
+
+Use `gloamux history status` para comprobar el registro y `gloamux history export report.json "deploy"` para exportar las sesiones que coincidan. Plus permite buscar respuestas y sincronizar conexiones personales, carpetas y algunos ajustes de forma cifrada mediante iCloud. Las contraseñas, claves y registros quedan excluidos.
 
 ## Índice
 
@@ -607,7 +609,7 @@ La aplicación te pide que confirmes una contraseña de respaldo. Manténgala se
 
 ## 13. Apariencia y texto
 
-- **Tema del espacio de trabajo** en la barra de herramientas o la paleta de comandos ofrece 73 temas de espacio de trabajo: los propios de Gloamux, paletas Linux como Ubuntu, Kali, GNOME, KDE Breeze, Tango y la consola Linux, y temas populares de Visual Studio Code como GitHub, One Dark Pro, Drácula, Tokyo Night, Catppuccin, Nord y Gruvbox. Buscar en la lista por nombre. Cada terminal utiliza el tema seleccionado.
+- **Tema del espacio de trabajo** en la barra de herramientas o la paleta de comandos ofrece 87 temas de espacio de trabajo: los propios de Gloamux, paletas Linux como Ubuntu, Kali, GNOME, KDE Breeze, Tango y la consola Linux, y temas populares de Visual Studio Code como GitHub, One Dark Pro, Drácula, Tokyo Night, Catppuccin, Nord y Gruvbox. Buscar en la lista por nombre. Cada terminal utiliza el tema seleccionado.
 - **Ajustes › Texto** establece la fuente y el tamaño de la sesión, un bloque, subrayado o barra de cursor que puede parpadear, y la opacidad de fondo sobre un escritorio borroso.
 - Los iconos del prompt de Powerline y Nerd Font funcionan con **Monoespaciada del sistema** y otras fuentes de sesión. Gloamux incluye un símbolo de respaldo, por lo que estos iconos no necesitan ninguna instalación de fuente separada. Para utilizar una cara de texto parcheada completa, instálela y selecciónela en **Ajustes › Texto › Fuente**.
 - ⌘+, ⌘−, y ⌘0 cambian la fuente de sesión en un terminal. Fuera de una sesión, o con ⌥ añadido en cualquier lugar, cambian la **Tamaño de letra de la aplicación** (8 a 28 pt), que mide el resto de la interfaz, incluyendo botones y menús.

@@ -6,7 +6,9 @@
 
 本手册按使用顺序介绍 Gloamux 的各项功能。最后几章列出了菜单、快捷键、设置和命令行指令。
 
-**Free 与 Plus 2.1.19** · 使用 `gloamux history status` 检查日志，或用 `gloamux history export report.json "deploy"` 导出符合条件的会话。Plus 还能搜索指令回复，并可选择透过 iCloud 加密同步个人连接、文件夹和部分偏好设置。密码、密钥与日志不会同步。
+**Free 与 Plus 2.1.20** · 搜索设置与快捷键、预览上传内容，切换标签页后也能继续阅读终端输出。上传前可以检查文件列表，也能筛选传输队列。
+
+使用 `gloamux history status` 检查日志，或用 `gloamux history export report.json "deploy"` 导出符合条件的会话。Plus 还能搜索指令回复，并可选择透过 iCloud 加密同步个人连接、文件夹和部分偏好设置。密码、密钥与日志不会同步。
 
 ## 目录
 
@@ -606,7 +608,7 @@ App 输出时须输入并确认备份密码。请分别保存备份密码与密�
 
 ## 13. 外观与文字
 
-- 工具列或指令面板的 **工作区主题** 提供 73 种工作区主题：Gloamux 自己的主题、Ubuntu、Kali、GNOME、KDE Breeze、Tango 和 Linux 主控台等 Linux 配色，以及 GitHub、One Dark Pro、Dracula、Tokyo Night、Catppuccin、Nord、Gruvbox 等热门的 Visual Studio Code 主题。可以用名称搜索。所有终端都使用选取的主题。
+- 工具列或指令面板的 **工作区主题** 提供 87 种工作区主题：Gloamux 自己的主题、Ubuntu、Kali、GNOME、KDE Breeze、Tango 和 Linux 主控台等 Linux 配色，以及 GitHub、One Dark Pro、Dracula、Tokyo Night、Catppuccin、Nord、Gruvbox 等热门的 Visual Studio Code 主题。可以用名称搜索。所有终端都使用选取的主题。
 - **设置 › 文字** 设置会话的字体和大小、方块、底线或直线光标（可闪烁），以及在模糊桌面上的背景不透明度。
 - **系统等宽字体** 和其他会话字体都能显示 Powerline 与 Nerd Font 提示图标。Gloamux 内附符号后备字体，这些图标不需要另外安装字体；若要使用完整的修补版文字字体，可安装后在 **设置 › 文字 › 字体** 选取。
 - 在终端中，⌘+、⌘− 和 ⌘0 改变会话字级。在会话以外，或在任何地方加按 ⌥，则改变 **应用程序字级**（8 到 28 pt），也就是按钮和菜单等其余界面的大小。

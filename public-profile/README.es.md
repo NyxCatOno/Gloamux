@@ -8,6 +8,8 @@ Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccio
 
 **[Descargar gratis para Mac · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
+Busca ajustes y atajos, revisa las cargas y retoma la lectura en la terminal.
+
 Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuenta ni tarjeta. Al terminar, puedes seguir usando la versión gratuita.
 
 **[Sitio oficial](https://gloamux.gloamkit.net/es/)** · [Notas de versión](https://gloamux.gloamkit.net/es/releases/)

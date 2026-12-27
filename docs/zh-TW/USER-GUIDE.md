@@ -6,7 +6,9 @@
 
 這份手冊依照實際使用的順序，介紹 Gloamux 的所有功能。選單、按鈕和設定名稱與 App 的繁體中文介面完全一致。最後幾章是參考表：所有選單項目、快捷鍵、設定和命令列指令。
 
-**Free 與 Plus 2.1.19** · 使用 `gloamux history status` 檢查日誌，或用 `gloamux history export report.json "deploy"` 匯出符合條件的工作階段。Plus 還能搜尋指令回覆，並可選擇透過 iCloud 加密同步個人連線、資料夾和部分偏好設定。密碼、金鑰與日誌不會同步。
+**Free 與 Plus 2.1.20** · 搜尋設定與快捷鍵、預覽上傳內容，切換分頁後也能接著閱讀終端機輸出。上傳前可以檢查檔案清單，也能篩選傳輸佇列。
+
+使用 `gloamux history status` 檢查日誌，或用 `gloamux history export report.json "deploy"` 匯出符合條件的工作階段。Plus 還能搜尋指令回覆，並可選擇透過 iCloud 加密同步個人連線、資料夾和部分偏好設定。密碼、金鑰與日誌不會同步。
 
 ## 目錄
 
@@ -606,7 +608,7 @@ App 輸出時須輸入並確認備份密碼。請分別保存備份密碼與密�
 
 ## 13. 外觀與文字
 
-- 工具列或指令面板的 **工作區主題** 提供 73 種工作區主題：Gloamux 自己的主題、Ubuntu、Kali、GNOME、KDE Breeze、Tango 和 Linux 主控台等 Linux 配色，以及 GitHub、One Dark Pro、Dracula、Tokyo Night、Catppuccin、Nord、Gruvbox 等熱門的 Visual Studio Code 主題。可以用名稱搜尋。所有終端都使用選取的主題。
+- 工具列或指令面板的 **工作區主題** 提供 87 種工作區主題：Gloamux 自己的主題、Ubuntu、Kali、GNOME、KDE Breeze、Tango 和 Linux 主控台等 Linux 配色，以及 GitHub、One Dark Pro、Dracula、Tokyo Night、Catppuccin、Nord、Gruvbox 等熱門的 Visual Studio Code 主題。可以用名稱搜尋。所有終端都使用選取的主題。
 - **設定 › 文字** 設定工作階段的字型和大小、方塊、底線或直線游標（可閃爍），以及在模糊桌面上的背景不透明度。
 - **系統等寬字型** 和其他工作階段字型都能顯示 Powerline 與 Nerd Font 提示圖示。Gloamux 內附符號後備字型，這些圖示不需要另外安裝字型；若要使用完整的修補版文字字型，可安裝後在 **設定 › 文字 › 字型** 選取。
 - 在終端中，⌘+、⌘− 和 ⌘0 改變工作階段字級。在工作階段以外，或在任何地方加按 ⌥，則改變 **應用程式字級**（8 到 28 pt），也就是按鈕和選單等其餘介面的大小。

@@ -8,6 +8,8 @@
 
 **[免费下载 Mac 版 · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
+搜索设置与快捷键、预览上传内容，切换标签页后也能继续阅读终端输出。
+
 在「设置 → 账号」免费试用 Plus 30 天，无需登录或信用卡。试用结束后可继续使用免费版。
 
 **[官网](https://gloamux.gloamkit.net/zh-cn/)** · [更新记录](https://gloamux.gloamkit.net/zh-cn/releases/)

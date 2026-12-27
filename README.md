@@ -8,6 +8,8 @@ Open two SSH terminals side by side, browse files on the selected server and swi
 
 **[Download for Mac · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
+Search settings and shortcuts, preview uploads and pick up where you left off in a terminal.
+
 Start a free 30-day Plus trial in **Settings → Account**. No account or card required. Keep using Free after the trial.
 
 **[Website](https://gloamux.gloamkit.net/)** · [Release notes](https://gloamux.gloamkit.net/releases/)

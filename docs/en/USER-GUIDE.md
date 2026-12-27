@@ -6,7 +6,9 @@
 
 This guide covers everything Gloamux does, in the order you are likely to need it. Menu, button, and setting names follow the English interface. The last sections provide menu, keyboard shortcut, settings, and command-line references.
 
-**Free and Plus 2.1.19** · Use `gloamux history status` to check the log and `gloamux history export report.json "deploy"` to export matching sessions. Plus adds response search and optional encrypted iCloud sync for personal connections, folders and selected preferences. Passwords, keys and logs stay out of that sync.
+**Free and Plus 2.1.20** · Search settings and shortcuts, preview uploads and pick up where you left off in a terminal. Review files before uploading and filter the transfer queue.
+
+Use `gloamux history status` to check the log and `gloamux history export report.json "deploy"` to export matching sessions. Plus adds response search and optional encrypted iCloud sync for personal connections, folders and selected preferences. Passwords, keys and logs stay out of that sync.
 
 ## Contents
 
@@ -607,7 +609,7 @@ The app asks you to confirm a backup password. Keep it separately from the vault
 
 ## 13. Appearance and text
 
-- **Color theme** in the toolbar or the command palette offers 73 workspace themes: Gloamux's own, Linux palettes such as Ubuntu, Kali, GNOME, KDE Breeze, Tango, and the Linux console, and popular Visual Studio Code themes such as GitHub, One Dark Pro, Dracula, Tokyo Night, Catppuccin, Nord, and Gruvbox. Search the list by name. Every terminal uses the selected theme.
+- **Color theme** in the toolbar or the command palette offers 87 workspace themes: Gloamux's own, Linux palettes such as Ubuntu, Kali, GNOME, KDE Breeze, Tango, and the Linux console, and popular Visual Studio Code themes such as GitHub, One Dark Pro, Dracula, Tokyo Night, Catppuccin, Nord, and Gruvbox. Search the list by name. Every terminal uses the selected theme.
 - **Settings › Text** sets the session font and size, a block, underline, or bar cursor that can blink, and the background opacity over a blurred desktop.
 - Powerline and Nerd Font prompt icons work with **System monospaced** and other session fonts. Gloamux includes a symbol fallback, so these icons need no separate font installation. To use a complete patched text face, install it and select it in **Settings › Text › Font**.
 - ⌘+, ⌘−, and ⌘0 change the session font in a terminal. Outside a session, or with ⌥ added anywhere, they change the **Application font size** (8 to 28 pt), which sizes the rest of the interface, including buttons and menus.

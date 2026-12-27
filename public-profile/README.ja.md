@@ -8,6 +8,8 @@
 
 **[Mac 版を無料でダウンロード · 2.1.19](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
+設定やショートカットを検索し、アップロード前に内容を確認できます。端末の出力は前回の位置から読み続けられます。
+
 「設定 → アカウント」で Plus を 30 日間無料で試せます。アカウントやカードは不要です。体験期間終了後も無料版を利用できます。
 
 **[公式サイト](https://gloamux.gloamkit.net/ja/)** · [リリースノート](https://gloamux.gloamkit.net/ja/releases/)
