@@ -34,4 +34,6 @@ Free incluye la CLI y la revisión individual de comandos MCP en las sesiones au
 
 ## Guías
 
+[Guía de usuario en español](../docs/es/USER-GUIDE.md) · [English guide](../docs/en/USER-GUIDE.md)
+
 [Importar sesiones](https://gloamux.gloamkit.net/es/import/) · [RDP y VNC por SSH](https://gloamux.gloamkit.net/es/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/es/mcp/) · [CLI](https://gloamux.gloamkit.net/es/cli/) · [Seguridad](https://gloamux.gloamkit.net/es/security/)

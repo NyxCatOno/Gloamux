@@ -34,4 +34,6 @@ Free では CLI を利用でき、許可したセッションで MCP のコマ�
 
 ## ガイド
 
+[日本語ユーザーガイド](../docs/ja/USER-GUIDE.md) · [English guide](../docs/en/USER-GUIDE.md)
+
 [接続設定のインポート](https://gloamux.gloamkit.net/ja/import/) · [SSH 経由の RDP と VNC](https://gloamux.gloamkit.net/ja/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/ja/mcp/) · [CLI](https://gloamux.gloamkit.net/ja/cli/) · [セキュリティ](https://gloamux.gloamkit.net/ja/security/)

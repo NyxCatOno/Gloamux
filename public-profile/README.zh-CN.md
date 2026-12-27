@@ -34,4 +34,6 @@ Free 包含 CLI，可逐条审核 MCP 代理对允许访问的会话提出的命
 
 ## 使用指南
 
+[简体中文手册](../docs/zh-CN/USER-GUIDE.md) · [English guide](../docs/en/USER-GUIDE.md)
+
 [导入会话](https://gloamux.gloamkit.net/zh-cn/import/) · [通过 SSH 连接 RDP 和 VNC](https://gloamux.gloamkit.net/zh-cn/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/zh-cn/mcp/) · [CLI](https://gloamux.gloamkit.net/zh-cn/cli/) · [安全说明](https://gloamux.gloamkit.net/zh-cn/security/)

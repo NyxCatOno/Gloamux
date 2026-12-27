@@ -34,6 +34,6 @@ Free includes the CLI and per-command MCP review for allowed sessions. Plus adds
 
 ## Guides
 
-[User guide](docs/en/USER-GUIDE.md) · [繁體中文手冊](docs/zh-TW/USER-GUIDE.md)
+[User guide](docs/en/USER-GUIDE.md) · [繁體中文手冊](docs/zh-TW/USER-GUIDE.md) · [简体中文手册](docs/zh-CN/USER-GUIDE.md) · [日本語ユーザーガイド](docs/ja/USER-GUIDE.md) · [Guía en español](docs/es/USER-GUIDE.md)
 
 [Import sessions](https://gloamux.gloamkit.net/import/) · [RDP and VNC over SSH](https://gloamux.gloamkit.net/rdp-ssh-tunnel/) · [MCP](https://gloamux.gloamkit.net/mcp/) · [CLI](https://gloamux.gloamkit.net/cli/) · [Security](https://gloamux.gloamkit.net/security/)

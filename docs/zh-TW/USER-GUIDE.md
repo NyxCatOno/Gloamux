@@ -1,6 +1,6 @@
 # Gloamux 使用手冊
 
-[English](../en/USER-GUIDE.md) · [繁體中文](USER-GUIDE.md) · [回到 README](../../README.md)
+[English](../en/USER-GUIDE.md) · [繁體中文](USER-GUIDE.md) · [简体中文](../zh-CN/USER-GUIDE.md) · [日本語](../ja/USER-GUIDE.md) · [Español](../es/USER-GUIDE.md) · [回到 README](../../public-profile/README.zh-TW.md)
 
 **Gloamux Plus** 包含內建瀏覽器面板（書籤、瀏覽紀錄、私密網頁、網頁工具與開發伺服器）、終端文字錄影及視窗錄影、在 Session Log 中保留指令回應，以及 AI 代理相關的進階功能：可還原 AI 代理修改過的檔案、報告、AI 代理控制中心、計畫、限時授權、依環境標籤的規則、標示像是指示的輸出，以及經你檢查後使用瀏覽器面板。[官網](https://gloamux.gloamkit.net/zh/)提供產品介紹與版本紀錄。Team 登入在 App 內完成。
 
@@ -1072,7 +1072,7 @@ gloamux feedback --category bug --area terminal --message '描述問題' --steps
 
 ### 說明與意見回饋
 
-**說明 › Gloamux 使用手冊**（⌘?）和指令面板的同名項目會在瀏覽器開啟隨 App 提供的離線手冊。繁體中文介面開啟繁中版，其他語言開啟英文版。可從頁首切換語言，或按 ⌘F 搜尋。
+**說明 › Gloamux 使用手冊**（⌘?）和指令面板的同名項目會在瀏覽器開啟隨 App 提供的離線手冊。手冊會依介面語言開啟，找不到對應版本時改用英文。可從頁首切換語言，或按 ⌘F 搜尋。
 
 **說明 › 傳送意見** 會開啟一個小視窗：選 1～5 顆星，想補充再寫幾句，按 **傳送**。**說明 › 回報問題** 會開啟另一個視窗：選擇問題類型（連線、終端、檔案傳輸、遠端桌面或其他），描述發生了什麼，並可選填重現步驟和方便回覆的 Email。指令面板也有這兩項。送出後，視窗會顯示感謝訊息。連不上服務時，寫的內容不會遺失：視窗會保留內容、說明是否已送出，並提供 **改用 Email**，以郵件 App 開啟預填好、寄給 support@gloamkit.net 的信。
 

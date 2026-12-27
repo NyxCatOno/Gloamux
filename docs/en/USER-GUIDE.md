@@ -1,6 +1,6 @@
 # Gloamux user guide
 
-[English](USER-GUIDE.md) · [繁體中文](../zh-TW/USER-GUIDE.md) · [Back to README](../../README.md)
+[English](USER-GUIDE.md) · [繁體中文](../zh-TW/USER-GUIDE.md) · [简体中文](../zh-CN/USER-GUIDE.md) · [日本語](../ja/USER-GUIDE.md) · [Español](../es/USER-GUIDE.md) · [Back to README](../../README.md)
 
 **Gloamux Plus** includes the built-in browser panel (bookmarks, history, private pages, page tools, and development servers), terminal and window recordings, captured command responses in Session Log, and for AI agents restorable copies of the files they change, reports, the Agent Control Center, plans, time-limited permissions, rules per environment tag, marking of instruction-like output, and reviewed use of the browser panel. The [website](https://gloamux.gloamkit.net/) provides product information and release notes. Sign in to Team in the app.
 
@@ -1073,7 +1073,7 @@ gloamux feedback --category bug --area terminal --message 'Describe the problem'
 
 ### Help and feedback
 
-**Help › Gloamux Help** (⌘?) and the matching command palette item open the manual bundled with this app in your browser. It works offline. The Traditional Chinese interface opens the Chinese edition. Other languages open English. Use the links at the top to switch languages or press ⌘F to search.
+**Help › Gloamux Help** (⌘?) and the matching command palette item open the manual bundled with this app in your browser. It works offline. The manual follows the interface language and falls back to English if needed. Use the links at the top to switch languages or press ⌘F to search.
 
 **Help › Send Feedback** opens a small window: choose one to five stars, add a comment if you like, and press **Send**. **Help › Report Problem** opens another: choose the problem type (connection, terminal, file transfer, remote desktop, or something else), describe what happened, and optionally add the steps to reproduce it and an email address for a reply. The command palette has both. After sending, the window thanks you for the feedback. If the service cannot be reached, nothing is lost: the window keeps what you wrote, says whether anything was sent, and offers **Email Instead**, which opens a prefilled message to support@gloamkit.net in your mail app.
 

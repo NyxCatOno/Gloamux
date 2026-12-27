@@ -23,3 +23,12 @@
 /docs/zh-TW/*
 !/docs/en/USER-GUIDE.md
 !/docs/zh-TW/USER-GUIDE.md
+!/docs/zh-CN/
+/docs/zh-CN/*
+!/docs/zh-CN/USER-GUIDE.md
+!/docs/ja/
+/docs/ja/*
+!/docs/ja/USER-GUIDE.md
+!/docs/es/
+/docs/es/*
+!/docs/es/USER-GUIDE.md
