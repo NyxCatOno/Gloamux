@@ -6,7 +6,7 @@
 
 Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccionado y pasa a un escritorio de Windows en el mismo espacio de trabajo. Gloamux requiere macOS 14 o posterior.
 
-**[Descargar gratis para Mac · 2.1.21](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Descargar gratis para Mac · 2.1.22](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 El plan gratuito ya permite guardar, buscar y exportar la salida de los comandos en el historial de conexiones. Las dos barras laterales se abren y cierran con la misma animación. El panel derecho conserva su ancho al cambiar entre archivos y comandos rápidos.
 
