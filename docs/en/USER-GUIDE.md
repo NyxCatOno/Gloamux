@@ -6,7 +6,7 @@
 
 This guide covers everything Gloamux does, in the order you are likely to need it. Menu, button, and setting names follow the English interface. The last sections provide menu, keyboard shortcut, settings, and command-line references.
 
-**Gloamux 2.1.21** · Free now includes command output in Session Log. Sidebars now slide in and out consistently. Switching between Files and Quick Commands keeps the panel width steady.
+**Gloamux 2.1.22** · When automatic checks are on, Gloamux tells you at launch if a newer compatible version is available. You decide when to download it. Gloamux asks for confirmation before clearing activity for all agents in the current workspace.
 
 In Free and Plus, turn on **Keep connection history** and **Record commands** to save recognized command output in Session Log. Check the log with `gloamux history status`. To export sessions whose commands or output match “deploy”, run `gloamux history export report.json "deploy" --search-output`.
 
@@ -778,6 +778,8 @@ A file that cannot be read is never written over. Repair it and choose **Retry**
 
 **Activity** lists every request, including refused ones and those made while the workspace is locked, and every command an agent ran, with its exit status. The same request repeated with the same result, such as an agent checking for shared text, shows once with a count. When the list is full, such checks go first, so they cannot push out refused requests. **Revoke all access** turns agent access off, removes allowed sessions and Runbook shares, and stops commands waiting for review.
 
+To permanently delete the activity history of all agents in this workspace, choose **Clear** in **Activity**, then **Clear history**. Choose **Cancel** to keep the records.
+
 **MCP or the command line.** MCP gives an agent only the allowed sessions, your review, secret removal, and the activity list. `gloamux` on the command line acts with your full access instead: `gloamux tabs read` returns terminal text as it is, and `gloamux tabs run` types without review (risky-command confirmation in tagged environments still applies). An agent that can run shell commands on this Mac can use either. To hold an agent to the MCP rules, deny it `gloamux` commands in the agent's own permission settings.
 
 ## 16. Updates
@@ -785,6 +787,12 @@ A file that cannot be read is never written over. Repair it and choose **Retry**
 Choose **Gloamux › About Gloamux** to see the running copy’s version, build, installation path and update status. If **Check for Updates** is dimmed, About explains why. The release lets you turn on **Check for updates automatically** in **Settings › General**.
 
 Choose **Gloamux › Check for Updates** to go straight to the latest version supported by your Mac and license, even if you missed several releases. Choose it again while an offer is open to check for a newer release. Downloads and installations already in progress continue.
+
+When automatic checks are on, Gloamux checks at launch and shows a window only if a newer compatible release is available.
+
+- **Close** or the red window button dismisses this reminder until the next launch.
+- **Don’t Show Again** turns off automatic checks for all versions. You can still check manually or turn checks back on in **Settings › General**.
+- **Update** downloads and installs the release, then restarts Gloamux. Save your work before choosing it.
 
 For releases after 2.1.19, the update window shows release notes in English only. Choose your language on the [release history page](https://gloamux.gloamkit.net/releases/) for localized notes.
 
@@ -889,7 +897,7 @@ The settings are grouped under **Application**, **Workspace**, **Quick access**,
 | **Lock the workspace** (`workspace.lock-after-minutes`) | Locks the workspace after this long without use, or **Never**. |
 | **Show in menu bar** (`menu-bar-extra`) | The menu bar icon with quick connect, recent sessions, and tunnels. |
 | **Dropdown window** (`dropdown-hotkey`) | A key (⌃\`, ⌥\`, ⌥Space, or F12) that shows a Gloamux window across the top of the screen from any app, and hides it again. Its tabs stay open while it is hidden. A warning shows when another app already uses the key. `gloamux layout dropdown` does the same. |
-| **Check for updates automatically** (`updates.check-automatically`) | Checks in the background each time Gloamux opens when a Plus update feed is configured. |
+| **Check for updates automatically** (`updates.check-automatically`) | Checks at launch. Download and installation require you to choose **Update**. |
 | **All settings** · **Export** / **Import** | Saves or restores everything in one file. See [Backup](#all-settings-in-one-file). |
 
 #### Browser settings

@@ -8,7 +8,7 @@ Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccio
 
 **[Descargar gratis para Mac · 2.1.22](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-El plan gratuito ya permite guardar, buscar y exportar la salida de los comandos en el historial de conexiones. Las dos barras laterales se abren y cierran con la misma animación. El panel derecho conserva su ancho al cambiar entre archivos y comandos rápidos.
+Si la búsqueda automática está activa, Gloamux te avisa al abrirse si hay una versión compatible más reciente. Tú decides cuándo descargarla. Gloamux pide confirmación antes de borrar el historial de actividad de todos los agentes del espacio de trabajo actual.
 
 Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuenta ni tarjeta. Al terminar, puedes seguir usando la versión gratuita.
 

@@ -6,7 +6,7 @@
 
 Esta guía explica cómo usar Gloamux desde la primera conexión. Al final encontrarás referencias de los menús, los atajos de teclado, los ajustes y los comandos.
 
-**Gloamux 2.1.21** · El plan gratuito ya permite guardar, buscar y exportar la salida de los comandos en el historial de conexiones. Las dos barras laterales se abren y cierran con la misma animación. El panel derecho conserva su ancho al cambiar entre archivos y comandos rápidos.
+**Gloamux 2.1.22** · Si la búsqueda automática está activa, Gloamux te avisa al abrirse si hay una versión compatible más reciente. Tú decides cuándo descargarla. Gloamux pide confirmación antes de borrar el historial de actividad de todos los agentes del espacio de trabajo actual.
 
 Tanto en Free como en Plus, activa **Guardar el historial de conexiones** y **Registrar comandos** para guardar la salida de los comandos que Gloamux reconoce. Comprueba el estado del registro con `gloamux history status`. Ejecuta `gloamux history export report.json "deploy" --search-output` para exportar las sesiones cuyos comandos o resultados contengan «deploy».
 
@@ -776,6 +776,8 @@ Un archivo que no se puede leer nunca se escribe encima. Repáralo y elige **Rei
 
 **Actividad** enumera cada solicitud, incluyendo las rechazadas y las realizadas mientras el espacio de trabajo está bloqueado, y cada comando que un agente ejecutaba, con su estado de salida. La misma petición repetida con el mismo resultado, como un agente que comprueba si hay texto compartido, se muestra una vez con un conteo. Cuando la lista está llena, tales cheques van primero, por lo que no pueden expulsar las solicitudes rechazadas. **Revocar todo el acceso** desactiva el acceso del agente, elimina las sesiones permitidas y las acciones Runbook, y detiene los comandos esperando la revisión.
 
+En **Actividad**, selecciona **Borrar** y luego **Borrar historial** para eliminar de forma permanente el historial de todos los agentes de este espacio de trabajo. Elige **Cancelar** para conservarlo.
+
 **MCP o la línea de comandos.** MCP le da a un agente sólo las sesiones permitidas, su revisión, eliminación secreta y la lista de actividades. `gloamux` en la línea de comandos actúa con su acceso completo en su lugar: `gloamux tabs read` devuelve texto terminal tal como es, y tipos `gloamux tabs run` sin revisión (confirmación de órdenes de riesgo en entornos etiquetados todavía se aplica). Un agente que puede ejecutar comandos de shell en este Mac puede utilizar cualquiera de los dos. Para mantener a un agente a las reglas MCP, deniega los comandos `gloamux` en la configuración de permisos del propio agente.
 
 ## 16. Actualizaciones
@@ -783,6 +785,12 @@ Un archivo que no se puede leer nunca se escribe encima. Repáralo y elige **Rei
 Elija **Gloamux › Acerca de Gloamux** para ver la versión de la copia en ejecución, construir, ruta de instalación y estado de actualización. Si **Buscar actualizaciones** está atenuado, About explica por qué. La versión le permite encender **Buscar actualizaciones automáticamente** en **Ajustes › General**.
 
 Elija **Gloamux › Buscar actualizaciones** para ir directamente a la última versión soportada por su Mac y licencia, incluso si se perdió varias versiones. Elija de nuevo mientras una oferta está abierta para comprobar si hay una versión más reciente. Las descargas y las instalaciones ya en curso continúan.
+
+Con la búsqueda automática activada, Gloamux comprueba si hay actualizaciones al abrirse. Solo muestra un aviso si hay una versión compatible más reciente.
+
+- **Cerrar** o el botón rojo de la ventana ocultan el aviso hasta la próxima vez que abras Gloamux.
+- **No volver a mostrar** desactiva la búsqueda automática para todas las versiones. Puedes buscar actualizaciones manualmente o volver a activar la opción en **Ajustes › General**.
+- **Actualizar** descarga e instala la nueva versión y reinicia Gloamux. Guarda tu trabajo antes de pulsar el botón.
 
 Después de la versión 2.1.19, la ventana de actualización muestra las novedades solo en inglés. Consulta el [historial de versiones en español](https://gloamux.gloamkit.net/es/releases/).
 
@@ -887,7 +895,7 @@ Los ajustes se agrupan bajo **Aplicación**, **Espacio de trabajo**, **Acceso r�
 | **Bloquear el espacio de trabajo** (`workspace.lock-after-minutes`) | Bloquea el espacio de trabajo después de tanto tiempo sin usar, o **Nunca**. |
 | **Mostrar en la barra de menús** (`menu-bar-extra`) | El icono de la barra de menú con conexión rápida, sesiones recientes y túneles. |
 | **Ventana desplegable** (`dropdown-hotkey`) | Una clave (⌃\`, ⌥\`, ⌥Space, o F12) que muestra una ventana Gloamux en la parte superior de la pantalla desde cualquier aplicación, y la oculta de nuevo. Sus pestañas permanecen abiertas mientras se oculta. Una advertencia muestra cuando otra aplicación ya usa la clave. `gloamux layout dropdown` hace lo mismo. |
-| **Buscar actualizaciones automáticamente** (`updates.check-automatically`) | Comprueba en segundo plano cada vez que se abre Gloamux cuando se configura una fuente de actualización Plus. |
+| **Buscar actualizaciones automáticamente** (`updates.check-automatically`) | Busca actualizaciones al abrir Gloamux. La descarga e instalación solo comienzan cuando pulsas **Actualizar**. |
 | **Todos los ajustes** · **Exportar** / **Importar** | Guarda o restaura todo en un archivo. Véase [Copia de seguridad](#todos-los-ajustes-en-un-archivo). |
 
 #### Configuración del navegador
