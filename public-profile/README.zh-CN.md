@@ -8,13 +8,13 @@
 
 **[免费下载 Mac 版 · 2.1.21](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-搜索设置与快捷键、预览上传内容，切换标签页后也能继续阅读终端输出。
+免费版现在也能在连接记录中记录、搜索和导出命令输出。左右侧栏使用相同的展开和收起动画，在文件和常用命令之间切换时，右侧栏的宽度保持不变。
 
 在「设置 → 账号」免费试用 Plus 30 天，无需登录或信用卡。试用结束后可继续使用免费版。
 
 **[官网](https://gloamux.gloamkit.net/zh-cn/)** · [更新记录](https://gloamux.gloamkit.net/zh-cn/releases/)
 
-![并排检查 web-01 的 nginx 状态和 web-02 的访问日志](images/ssh-workspace-2.1.19.png)
+![并排检查 web-01 的 nginx 状态和 web-02 的访问日志](images/ssh-workspace.png)
 
 ## 管理多台主机
 
@@ -24,15 +24,15 @@
 
 ## 搜索连接日志
 
-用 `gloamux history status` 检查日志，只导出需要的会话。Plus 可搜索命令响应，并通过 iCloud 加密同步个人连接与偏好设置。密码、密钥和日志不会同步。
+免费版可用 `gloamux history list 20 "deploy" --search-output` 搜索已保存的命令输出。Plus 还提供离线语义搜索、输出对比以及个人连接和偏好设置的 iCloud 加密同步。密码、密钥和日志保留在 Mac 上。
 
-![在 Plus 搜索已保存的命令响应，查找版本号](images/session-log-2.1.19.png)
+![在连接记录中查看 web-01 的命令、输出和上传记录](images/session-log.png)
 
 ## 审核 AI 代理命令
 
 Free 包含 CLI，可逐条审核 MCP 代理对允许访问的会话提出的命令。Plus 还提供下图中的代理控制中心、环境规则和可还原的文件快照。
 
-![Plus 显示三条待审核命令，批准前可查看重新加载 nginx 的影响](images/command-review-2.1.19.png)
+![在 Plus 代理控制中心审核 web-01 的 gzip 配置更改](images/file-review.png)
 
 ## 使用指南
 

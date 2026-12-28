@@ -2,13 +2,15 @@
 
 [English](../en/USER-GUIDE.md) · [繁體中文](../zh-TW/USER-GUIDE.md) · [简体中文](USER-GUIDE.md) · [日本語](../ja/USER-GUIDE.md) · [Español](../es/USER-GUIDE.md) · [返回 README](../../public-profile/README.zh-CN.md)
 
-**Gloamux Plus** 包含内置浏览器面板（书签、浏览记录、私密网页、网页工具与开发服务器）、终端文字录像及窗口录像、在 Session Log 中保留指令回应，以及 AI 代理相关的高级功能：可还原 AI 代理修改过的文件、报告、AI 代理控制中心、计划、限时授权、依环境标签的规则、标示像是指示的输出，以及经你检查后使用浏览器面板。[官网](https://gloamux.gloamkit.net/zh-cn/)提供产品介绍与版本记录。Team 登录在 App 内完成。
+**Gloamux Plus** 包含内置浏览器面板（书签、浏览记录、私密网页、网页工具与开发服务器）、终端文字录像及窗口录像、连接记录的离线语义搜索和输出对比，以及 AI 代理相关的高级功能：可还原 AI 代理修改过的文件、报告、AI 代理控制中心、计划、限时授权、依环境标签的规则、标示像是指示的输出，以及经你检查后使用浏览器面板。[官网](https://gloamux.gloamkit.net/zh-cn/)提供产品介绍与版本记录。Team 登录在 App 内完成。
 
 本手册按使用顺序介绍 Gloamux 的各项功能。最后几章列出了菜单、快捷键、设置和命令行指令。
 
-**Free 与 Plus 2.1.20** · 搜索设置与快捷键、预览上传内容，切换标签页后也能继续阅读终端输出。上传前可以检查文件列表，也能筛选传输队列。
+**Gloamux 2.1.21** · 免费版现在也能在连接记录中记录、搜索和导出命令输出。左右侧栏使用相同的展开和收起动画，在文件和常用命令之间切换时，右侧栏的宽度保持不变。
 
-使用 `gloamux history status` 检查日志，或用 `gloamux history export report.json "deploy"` 导出符合条件的会话。Plus 还能搜索指令回复，并可选择透过 iCloud 加密同步个人连接、文件夹和部分偏好设置。密码、密钥与日志不会同步。
+免费版和 Plus 都能保存命令输出。请同时开启「保留连接记录」和「记录命令」，将可识别的输出保存到连接记录中。使用 `gloamux history status` 检查日志，或执行 `gloamux history export report.json "deploy" --search-output`，导出命令或输出包含「deploy」的会话。
+
+Plus 另提供离线语义搜索和输出对比，还能通过 iCloud 加密同步个人连接、文件夹和部分偏好设置。密码、密钥与日志不会同步。
 
 ## 目录
 
@@ -341,6 +343,8 @@ XQuartz 默认的 DISPLAY（launchd socket 路径）可以直接使用，不必�
 
 ⌘F 以纯文字或正则表达式搜索终端和回卷内容，并标出所有符合的地方；⌘G 和 ⇧⌘G 逐一切换。
 
+切换标签页或从文件传输回来时，原本在底部的终端会继续跟着新输出。往上看记录时，会保留这个标签页的阅读位置与选中的搜索结果。若旧数据已超过回卷上限，最早只能看到仍保留的第一行。输入文字就能回到底部。
+
 ### 连接历史
 
 - 从默认工具列、经典工具列或工作台按钮列的 **连接历史** 打开，也可以用 **终端** 菜单或指令面板。在已存连接上按右键打开时，只显示符合该名称的记录。
@@ -349,14 +353,18 @@ XQuartz 默认的 DISPLAY（launchd socket 路径）可以直接使用，不必�
   - **文件**：下载、上传、创建文件夹、重命名、删除和变更权限。
   - **连接**：经过的跳板和 Proxy、登录、连接端口转送、在终端运行的每个 `ssh` 是否连上，以及怎么结束。
 - 搜索可找指令、路径、主机和名称。**下载记录** 把那一笔存成文字档；有终端记录时会一并附上。
-- 在默认版面，勾选 **搜索指令回应** 可搜索已截取的输出。勾选 **语意搜索**（Plus）可在此 Mac 上离线依语意与指令（含已截取输出）为连接排序。点击符合的片段可跳到该次连接的指令与运行时间。切到终端或文件传输再回来，会保留搜索条件、所选连接与读到的事件。从已存连接的右键菜单打开时，会改用该连接名称搜索。
-- Plus 的 **指令误打防护** 默认打开，可在 **设置 › 终端机** 或 **设置 › 安全** 关闭，两处与 `gloamux settings set safety.typo-guard off` 共用同一设置。本机规则会在文字终端、组合输入列、广播、MultiExec 与 `gloamux tabs run` 送出指令前检查，遇到 `rm -fr xxx. *` 或 `write erase` 等高风险操作会暂停并要求确认。修正建议只填入提示列，不会自动送出。没有 Apple Intelligence 也能防护，激活且可用时可补充说明与修正建议。
-- 在支持 Apple Intelligence 的 macOS 26 以上（Plus），先于 **设置 › 一般** 打开 **Apple Intelligence**（`gloamux settings set apple-intelligence on`，默认关闭以免影响内存有限的 Mac；关闭时所有 Apple Intelligence 界面按钮、菜单与审核政策都会隐藏且不套用）。连接纪录右上角的 **Apple Intelligence** 菜单（以及个别指令列的右键菜单）可在本机运行 **解释这次连接** 或 **产生 Runbook 草稿**。草稿一律先在可编辑窗口中让你检查后才保存，绝不自动运行。在运行中的终端机，透过窗格标题列的 Apple Intelligence 按钮、**终端 › 输出与分享 › 用 Apple Intelligence 解释输出** 或 **终端 › 输出与分享 › 整理给 AI 代理的摘要**，会在终端右下角打开精简浮动卡片，在本机解释已去敏的输出，或先浓缩成可查看的摘要再送到 **分享给 AI 代理**；若未按关闭，会在闲置 10 秒后（鼠标停在卡片上或正在输入时暂停）或回到终端继续打字时自动往下缩成迷你列，点一下即可展开保留的回答（命令行对应：`gloamux tabs ask`、`gloamux tabs brief`、`gloamux history ask`、`gloamux history runbook`、`gloamux history list --semantic`）。Plus 也在表单与指令面板内置隐形本机辅助：**输出触发**（`gloamux triggers draft`）与 **AI 代理规则**（`gloamux agents draft-rule`）的自然语言规则产生，以及 ⌘⇧P 指令面板精确搜索无结果时的脱机语意候补。
+- 点击搜索栏旁的 **筛选**，勾选 **搜索命令输出**，免费版和 Plus 都能搜索已记录的输出。点击匹配的片段可跳到对应的命令和执行时间。点击筛选名称旁的 × 可清除筛选，保留搜索文字。Plus 另提供 **语义搜索**，可在本机按命令和输出的语义排列结果（例如 `gloamux history list 50 timeout --semantic`）。
+- 在默认版面，切换画面再回来，会保留搜索条件、所选连接与读到的事件。从已存连接的右键菜单打开时，会改用该连接名称搜索。
+- Plus 的 **指令误打防护** 默认打开，可在 **设置 › 安全** 关闭，或运行 `gloamux settings set safety.typo-guard off`。本机规则会在文字终端、组合输入列、广播、MultiExec 与 `gloamux tabs run` 送出指令前检查，遇到 `rm -fr xxx. *` 或 `write erase` 等高风险操作会暂停并要求确认。修正建议只填入提示列，不会自动送出。没有 Apple Intelligence 也能防护，激活且可用时可补充说明与修正建议。
+- 使用 Plus 且 Mac 支持 Apple Intelligence 时，请在 macOS 26 以上打开 **设置 › 一般 › Apple Intelligence**（`gloamux settings set apple-intelligence on`）。默认关闭，相关控制项会隐藏，AI 政策也不会生效。在连接纪录的 **Apple Intelligence** 菜单或指令的右键菜单可选 **解释这次连接** 或 **产生 Runbook 草稿**。草稿在本机产生，保存前可检查和编辑，不会自动运行指令（`gloamux history ask`、`gloamux history runbook`）。
+- 在默认版面，对使用中的终端标签页按右键，选 **Apple Intelligence**。分割时可用会话列的 **⋯**。也可在 **终端 › 输出与分享** 选 **用 Apple Intelligence 解释输出** 或 **整理给 AI 代理的摘要**（`gloamux tabs ask`、`gloamux tabs brief`）。浮动卡片会在本机解释已去敏的输出，或整理成可编辑的摘要供分享。回到终端输入或闲置 10 秒后，卡片会缩小。光标停在卡片上或编辑时会保持展开。
+- 还可用自然语言草拟 **输出触发**（`gloamux triggers draft`）与 **唯读指令规则**（`gloamux agents draft-rule`）。指令面板（⇧⌘P）找不到完全相符的项目时，会尝试脱机语意搜索。
 - 窗口空间不够并排两栏时，清单和选中的连接会轮流显示。连接上方的 **Session Log** 可以回到清单。
 - 指令取自按下 Return 时终端显示的那一行，所以服务器不显示的密码不会记下，指令里疑似机密的部分会屏蔽。在编辑器等全屏幕程序里输入的文字不会记录。在 tmux、screen 或 Mosh 里，提示字符有 `user@host` 时才会记录指令。在这台 Mac 上开的本机终端不是连接，没有纪录。
 - 在终端运行 `ssh` 再连到另一台服务器时，会记下 **SSH 连接成功** 或 **SSH 连接失败**，失败时附上 `ssh` 显示的原因。回答它的问题（例如新主机密钥的 `yes`）不算指令。`ssh` 不显示错误（`-q`、`-E` 或重新导向）、只开通道不登录（`-N`），或由别名、脚本运行时，不会记下结果。
 - 菜单可以把清单导出成 CSV 或 JSON、清除，或关闭历史或 **记录指令**。在一笔上按右键可删除。
-- 可辨识的输出会显示在该指令下方，可在 **全部**、**指令** 和下载的文字记录中查看。Gloamux 透过 shell integration 标记或再次出现的相同提示字符确认输出结束。没有取得输出时只显示指令。Vim 等全屏幕编辑器只保留启动指令。可辨识的机密会屏蔽，session key 只显示前四个字符。记录保留一年，最多 2,000 笔。
+- 可辨识的输出会显示在该指令下方，可在 **全部**、**指令** 和下载的文字记录中查看。Gloamux 透过 shell integration 标记或再次出现的相同提示字符确认输出结束。没有取得输出时只显示指令。Vim 等全屏幕编辑器只保留启动指令。可辨识的机密会屏蔽，session key 只显示前四个字符。
+- Session Log 保留最近 2,000 笔连接，最长一年。这个工作区仍在使用的连接会另外保留。单一连接超过 64 MiB 时，仍会保留开头和先前的指令。截取的输出越多，文件可能越大。需要长期保存的记录，请在保留期限前导出到私人文件夹。
 
 ### 连接纪录
 
@@ -775,6 +783,8 @@ Gloamux 会从输入指令时的提示字符追踪到下一个提示字符，并
 
 即使略过几个版本，也可以选 **Gloamux › 检查更新**，直接取得符合系统与授权条件的最新版本。若上一次的提示仍开着，再选一次会重新查找。已经开始的下载或安装会继续。
 
+从 2.1.19 之后的版本起，更新窗口只显示英文说明。简体中文说明请参阅[官网更新记录](https://gloamux.gloamkit.net/zh-cn/releases/)。
+
 [下载 Mac 版 Gloamux](https://updates.gloamux.gloamkit.net/Gloamux.dmg)。手动与自动更新都只连接至 AWS CloudFront。若暂时无法连接，请稍后重试。FTPS 文件传输不受影响。
 
 **Gloamux Dev** 没有更新来源。若要保留两个版本，请将正式版安装为 `Gloamux.app`，开发版安装为 `Gloamux Dev.app`。两者各自使用独立的偏好设置和默认工作区，也各有一份 `Contents/Resources/bin/gloamux`。运行 `gloamux --version --json` 即可确认 shell 使用哪一份。
@@ -938,8 +948,8 @@ Gloamux 会从输入指令时的提示字符追踪到下一个提示字符，并
 | **记录每个连接**（`terminal.log-every-session`） | 从每个终端打开到关闭都记录下来。 |
 | **纪录格式**（`terminal.log-format`） | **纯文字**，或保留颜色的 **含控制串行**。 |
 | **连接记录** · **在 Finder 中显示** | 打开记录文件夹。 |
-| **保留连接历史**（`history.enabled`） | 每次连接存一笔。默认打开。 |
-| **记录指令**（`history.commands`） | 把运行的指令及可辨识的输出加入连接纪录。默认打开。 |
+| **保留连接记录**（`history.enabled`） | 每次连接保存一条记录。默认开启。 |
+| **记录命令**（`history.commands`） | 将执行的命令及可识别的输出添加到连接记录中。默认开启。 |
 
 使用默认终端类型时，基本 ANSI 色彩采用低饱和配色。工作区外观、终端背景和默认文字色仍由选取的主题决定。个别连接若有专用配色，则优先使用连接配色。
 
@@ -1001,9 +1011,11 @@ export PATH="/Applications/Gloamux.app/Contents/Resources/bin:$PATH"
 
 Gloamux 开着时，工作区指令会在 App 里运行。等待 Touch ID 或主机探索的指令不会挡住其他指令。如果 Gloamux 在 20 秒内没有接手，指令会撤回、不会运行，可以放心重试。如果 Gloamux 已接手但 5 分钟后还没回复，或在运行途中结束，指令会说明状况且不会自动重送；请先确认是否已生效。需要 Touch ID 的设置，若等待期间连接被改过就不会保存，请重新运行指令。
 
-用 `gloamux history status` 检查日志能否读取，以及是否曾发生保存异常。运行 `gloamux history export results.json "deploy"` 可只导出符合搜索条件的会话。CSV 只含摘要，JSON 会包含每笔符合条件的会话已记录的全部事件，Plus 也会包含已保存的回复。请妥善保管导出档。
+用 `gloamux history status` 检查日志能否读取，以及是否曾发生保存异常。运行 `gloamux history export results.json "deploy"` 可只导出符合搜索条件的会话。CSV 只含摘要，JSON 包含每个匹配会话的全部已记录事件和命令输出。`gloamux history log ID PATH` 可将单个会话及命令输出保存为文本文件。请妥善保管导出的文件。
 
-使用 Plus 时，`history list` 和 `history export` 加上 `--search-output` 就能一并搜索指令回复。例如 `gloamux history list 20 "permission denied" --search-output` 只列出摘要，不会印出回复原文。如需语意搜索可用 `--semantic`，两种搜索模式择一使用。
+免费版和 Plus 都能在 `history list` 或 `history export` 加上 `--search-output` 一并搜索命令输出。例如 `gloamux history list 20 "permission denied" --search-output` 只列出摘要，不会印出回复原文。Plus 可用 `--semantic` 进行语义搜索，两种搜索模式择一使用。
+
+使用 Plus 时，在连接记录中选择**比较输出**，再选两条已记录输出的命令。也可以用 `gloamux history show RECORD_ID` 查找两条命令各自的 `commandID`，运行 `gloamux history compare OLD_ID NEW_ID [--ignore-time] [--ignore-uuid]`。两个可选参数分别忽略时间戳和 UUID。比较只读取已保存的输出，不会重新执行命令。
 
 | 指令 | 操作 |
 |---|---|
@@ -1011,7 +1023,7 @@ Gloamux 开着时，工作区指令会在 App 里运行。等待 Touch ID 或主
 | `gloamux ssh SESSION` | 在目前的终端打开已存 SSH 连接的 shell，并以远程 shell 的结束状态结束。选项：`--password-stdin`、`--vault-password-stdin`、`--host-key FINGERPRINT`、`--interactive`。 |
 | `gloamux files OP --session S` | `ls`、`pwd`、`stat`、`get`、`put`、`mkdir`、`mv`、`rm`、`rmdir`、`chmod`。选项：`--protocol sftp\|scp\|ftp\|ftps`、`--recursive`、`--overwrite`、`--resume`、`--allow-plain-ftp`、`--json`，以及 `ssh` 的登录选项。Ctrl-C 会删除未完成的文件。 |
 | `gloamux sftp SESSION` | 登录一次，从终端或标准输入读取 `sftp` 指令（`ls`、`cd`、`get`、`put`、`mkdir`、`rename`、`rm`、`chmod` 等）。也接受带主机的 `sftp` 选项，或用 `--command FILE\|-` 读入整段粘贴的指令。选项：`--password-stdin`（密码或 session key）、`--vault-password-stdin`、`--host-key FINGERPRINT`、`--overwrite`。 |
-| `gloamux history` | `status`、`list [COUNT [SEARCH]]`、`show`、`log ID PATH`、`export PATH.csv\|PATH.json [SEARCH]`、`remove`、`clear`。 |
+| `gloamux history` | `status`、`list [COUNT [SEARCH]] [--search-output]`、`show ID`、`log ID PATH`、`export PATH.csv\|PATH.json [SEARCH] [--search-output]`、`remove`、`clear`。 |
 | `gloamux sessions` | `list`、`show`、`mkdir`、`add`、`edit`、`options`（`confirm` 默认打开。已保存的 SSH、FTP 和 FTPS 连接可用 `verify-owner=on`，即使密码库已解锁，每次连接仍须通过 macOS 验证。变更这两项设置须在 Gloamux 用 Touch ID 或 Mac 密码确认。`agent=on` 会同时试用密钥档与 SSH agent。）、`add-other`、`edit-other`、`serial-ports`、`rename`、`move`、`remove`、`env`、`auth`、`cert`（FTPS 凭证指纹，`-` 表示清除）、`from-sftp`、`import`、`export`。 |
 | `gloamux hosts` | `list`、`history`、`clear-history`、`trust`、`replace`、`remove`、`export`（输出成 `known_hosts`）、`discover bonjour\|tailscale\|aws`。 |
 | `gloamux web` | [浏览器面板](#浏览器面板)：`show [URL]`、`hide`、`list`、`open URL`（开新网页）、`private [URL]`（私密网页）、`select PAGE`、`close PAGE`、`status PAGE`、`go PAGE URL`、`back PAGE`、`forward PAGE`、`reload PAGE`、`stop PAGE`、`zoom PAGE PERCENT`（50 到 300）、`external PAGE`、`find PAGE [TEXT [next\|previous]]`（不给 TEXT 会关闭搜索列）、`print PAGE`（打印窗口）、`pdf PAGE PATH`、`screenshot PAGE PATH [visible\|whole]`、`device PAGE fit\|phone\|small-phone\|tablet\|laptop\|rotate\|寬x高`、`appearance PAGE auto\|light\|dark`、`trust PAGE SHA256`、`refuse PAGE`、`history [TEXT]`、`remove-history ID`、`clear-history [hour\|today\|all]`、`bookmarks [TEXT]`、`bookmark PAGE`、`unbookmark ID`、`downloads`、`cancel-download ID`、`clear-downloads [hour\|today\|all]`，以及 `clear-data [hour\|today\|all]`。PAGE 是 `current` 或 `list` 列出的网页 ID。需要 App 正在运行。 |
@@ -1104,7 +1116,7 @@ Gloamux 最多询问两次是否愿意提供意见，两次相隔 60 天：至�
 
 Free 不需登录，离线也可用。在「设置」→「账号」可以开始 30 天 Plus 试用，免账号、免绑卡，到期仍可导出数据。首次购买 Plus 后，可于扣款日起 14 个日历天内申请全额退款，试用天数不会抵扣退款期限。Plus 一次买断 US$49，最多激活 2 台 Mac，含一年更新。期满后已安装的版本照常使用。Team 需登录，每席每月 US$5，包含 Plus，年付每席 US$49 即将推出。预览期间不开放结帐。
 
-网购请妥善保管信中序号，免登录即可连网激活。可选择绑定一个账号备份，遗失时可验证购买信箱补发。App 内购买需登录，授权直接绑定账号。换机前请在旧 Mac 解除激活以发布名额。签章授权允许个人买断最多离线 90 天，Team 最多 7 天且不超过席位效期。重新连网即可验证。
+开放结账后，可免登录购买 Plus。付款前请确认邮箱正确，收到序列号后请妥善保存，输入序列号即可激活。可选择绑定账号备份，遗失时可验证购买邮箱补发。如果已登录 App，购买时会自动填入账号邮箱，付款后自动绑定授权并发送备用序列号。换机前请先在旧 Mac 上取消激活。签名许可允许个人买断最多离线 90 天，Team 最多 7 天且不超过席位有效期。重新联网即可验证。
 
 自 2.1.18 起，Gloamux 会在启动时自动查验序号，连网运行期间约每 5 分钟再查一次。确认撤销后，所有窗口会同步移除这组序号提供的权益。团队成员身分、其他有效席位和剩余试用期都会保留。
 

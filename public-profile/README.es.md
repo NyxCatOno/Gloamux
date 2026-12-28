@@ -8,13 +8,13 @@ Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccio
 
 **[Descargar gratis para Mac · 2.1.21](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-Busca ajustes y atajos, revisa las cargas y retoma la lectura en la terminal.
+El plan gratuito ya permite guardar, buscar y exportar la salida de los comandos en el historial de conexiones. Las dos barras laterales se abren y cierran con la misma animación. El panel derecho conserva su ancho al cambiar entre archivos y comandos rápidos.
 
 Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuenta ni tarjeta. Al terminar, puedes seguir usando la versión gratuita.
 
 **[Sitio oficial](https://gloamux.gloamkit.net/es/)** · [Notas de versión](https://gloamux.gloamkit.net/es/releases/)
 
-![Estado de nginx en web-01 junto al registro de acceso de web-02](images/ssh-workspace-2.1.19.png)
+![Estado de nginx en web-01 junto al registro de acceso de web-02](images/ssh-workspace.png)
 
 ## Gestionar varios servidores
 
@@ -24,15 +24,15 @@ Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuen
 
 ## Buscar en el registro de sesiones
 
-Consulta el registro con `gloamux history status` y exporta solo las sesiones que necesites. Plus permite buscar respuestas y sincronizar conexiones personales y preferencias cifradas con iCloud. Se excluyen contraseñas, claves y registros.
+En Free, busca en la salida guardada con `gloamux history list 20 "deploy" --search-output`. Plus añade búsqueda semántica sin conexión, comparación de resultados y sincronización cifrada de conexiones y preferencias personales mediante iCloud. Las contraseñas, claves y registros se quedan en el Mac.
 
-![Búsqueda de una versión en las respuestas guardadas en Plus](images/session-log-2.1.19.png)
+![Comandos, resultados y cargas de web-01 en el historial de conexiones](images/session-log.png)
 
 ## Revisar comandos de IA
 
 Free incluye la CLI y la revisión individual de comandos MCP en las sesiones autorizadas. Plus añade el centro de control de la imagen, reglas por entorno e instantáneas para restaurar archivos.
 
-![Tres comandos pendientes y el efecto de recargar nginx antes de aprobarlo en Plus](images/command-review-2.1.19.png)
+![Propuesta de cambio de gzip en web-01 en el centro de control de agentes de Plus](images/file-review.png)
 
 ## Guías
 

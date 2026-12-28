@@ -8,13 +8,13 @@
 
 **[Mac 版を無料でダウンロード · 2.1.21](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-設定やショートカットを検索し、アップロード前に内容を確認できます。端末の出力は前回の位置から読み続けられます。
+無料版でも接続履歴にコマンド出力を記録し、検索やエクスポートができるようになりました。左右のサイドバーの開閉動作を統一しました。ファイルとクイックコマンドを切り替えても右側のパネル幅は変わりません。
 
 「設定 → アカウント」で Plus を 30 日間無料で試せます。アカウントやカードは不要です。体験期間終了後も無料版を利用できます。
 
 **[公式サイト](https://gloamux.gloamkit.net/ja/)** · [リリースノート](https://gloamux.gloamkit.net/ja/releases/)
 
-![web-01 の nginx の状態と web-02 のアクセスログを左右に表示](images/ssh-workspace-2.1.19.png)
+![web-01 の nginx の状態と web-02 のアクセスログを左右に表示](images/ssh-workspace.png)
 
 ## 複数のホストを管理する
 
@@ -24,15 +24,15 @@
 
 ## セッションログの検索
 
-`gloamux history status` でログを確認し、必要なセッションだけを書き出せます。Plus ではコマンド出力の検索と、個人の接続や設定の暗号化された iCloud 同期も利用できます。パスワード、鍵、ログは同期しません。
+無料版でも `gloamux history list 20 "deploy" --search-output` で保存したコマンド出力を検索できます。Plus ではオフラインの意味検索、出力の比較、個人の接続と設定の暗号化された iCloud 同期も利用できます。パスワード、鍵、ログは Mac に残ります。
 
-![Plus で保存したコマンド出力からバージョン番号を検索](images/session-log-2.1.19.png)
+![接続履歴で web-01 のコマンド、出力、アップロードを確認](images/session-log.png)
 
 ## AI のコマンドを確認する
 
 Free では CLI を利用でき、許可したセッションで MCP のコマンドを個別に確認できます。Plus では下図の管理センター、環境別ルール、ファイル復元用のスナップショットも使えます。
 
-![Plus で承認待ちの 3 件のコマンドと nginx の再読み込みによる影響を確認](images/command-review-2.1.19.png)
+![Plus のエージェントコントロールセンターで web-01 の gzip 設定の変更を確認](images/file-review.png)
 
 ## ガイド
 

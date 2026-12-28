@@ -8,13 +8,13 @@ Open two SSH terminals side by side, browse files on the selected server and swi
 
 **[Download for Mac · 2.1.21](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-Search settings and shortcuts, preview uploads and pick up where you left off in a terminal.
+Free now includes command output in Session Log. Sidebars now slide in and out consistently. Switching between Files and Quick Commands keeps the panel width steady.
 
 Start a free 30-day Plus trial in **Settings → Account**. No account or card required. Keep using Free after the trial.
 
 **[Website](https://gloamux.gloamkit.net/)** · [Release notes](https://gloamux.gloamkit.net/releases/)
 
-![Two SSH terminals showing nginx status on web-01 and the access log on web-02](public-profile/images/ssh-workspace-2.1.19.png)
+![Two SSH terminals showing nginx status on web-01 and the access log on web-02](public-profile/images/ssh-workspace.png)
 
 ## Working with servers
 
@@ -24,15 +24,15 @@ Start a free 30-day Plus trial in **Settings → Account**. No account or card r
 
 ## Searching the Session Log
 
-Check Session Log with `gloamux history status` and export just the sessions you need. Plus adds command response search and optional encrypted iCloud sync for personal connections and preferences. Passwords, keys and logs stay out of sync.
+Search saved command output in Free with `gloamux history list 20 "deploy" --search-output`. Plus adds offline semantic search, response comparison and encrypted iCloud sync for personal connections and preferences. Passwords, keys and logs stay on your Mac.
 
-![Finding a version number in saved command responses in Plus](public-profile/images/session-log-2.1.19.png)
+![Reviewing commands and uploads for web-01 in Session Log](public-profile/images/session-log.png)
 
 ## Reviewing AI commands
 
 Free includes the CLI and per-command MCP review for allowed sessions. Plus adds the Agent Control Center shown below, rules by environment and file snapshots for rollback.
 
-![Three pending commands in Plus, with the effect of reloading nginx shown before approval](public-profile/images/command-review-2.1.19.png)
+![A proposed gzip change for web-01 in the Plus Agent Control Center](public-profile/images/file-review.png)
 
 ## Guides
 
