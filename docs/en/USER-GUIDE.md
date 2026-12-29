@@ -6,7 +6,7 @@
 
 This guide covers everything Gloamux does, in the order you are likely to need it. Menu, button, and setting names follow the English interface. The last sections provide menu, keyboard shortcut, settings, and command-line references.
 
-**Gloamux 2.1.22** · When automatic checks are on, Gloamux tells you at launch if a newer compatible version is available. You decide when to download it. Gloamux asks for confirmation before clearing activity for all agents in the current workspace.
+**Gloamux 2.1.23** · You can now finish signing in after closing the account panel and unlink a Plus serial from your account.
 
 In Free and Plus, turn on **Keep connection history** and **Record commands** to save recognized command output in Session Log. Check the log with `gloamux history status`. To export sessions whose commands or output match “deploy”, run `gloamux history export report.json "deploy" --search-output`.
 
@@ -794,7 +794,7 @@ When automatic checks are on, Gloamux checks at launch and shows a window only i
 - **Don’t Show Again** turns off automatic checks for all versions. You can still check manually or turn checks back on in **Settings › General**.
 - **Update** downloads and installs the release, then restarts Gloamux. Save your work before choosing it.
 
-For releases after 2.1.19, the update window shows release notes in English only. Choose your language on the [release history page](https://gloamux.gloamkit.net/releases/) for localized notes.
+Starting with 2.1.23, the update window shows English and Traditional Chinese update notes. See the [release history](https://gloamux.gloamkit.net/releases/) for earlier versions.
 
 [Download Gloamux for Mac](https://updates.gloamux.gloamkit.net/Gloamux.dmg). Automatic and manual updates use AWS CloudFront. If it is unavailable, try again later. FTPS file transfers remain available.
 
@@ -1132,6 +1132,10 @@ When checkout opens, you’ll be able to buy Plus without signing in. Check your
 Starting with 2.1.18, Gloamux checks for revoked serials when it starts and about every five minutes while running online. Once confirmed, all windows lose the rights supplied by that serial. Team membership, independent paid seats and any remaining trial stay intact.
 
 Enter your email, choose Send code, then enter the six-digit code. If your account fails to load after verification, choose Retry. The three plan prices appear side by side, or one per row in a narrow window.
+
+If you close the account panel after requesting a code, reopen it in the same app session to finish signing in. Use **Change email** to correct the address. The countdown only limits sending another email.
+
+Choose **Manage license → Unlink license** and confirm. The original serial goes to the purchase email, or the signed-in account for a manually issued serial. Enter the original serial if prompted. If sending fails, the link stays in place. Activated Macs keep Plus. You lose any Team seat provided by that serial. Unlinking does not request a refund.
 
 In **Account & Subscription**, enter your serial, license key or promo code in the same field under **Gloamux Plus**. Press Return or choose **Redeem**. You can activate a web purchase without signing in. Sign in before redeeming a promo code so it applies to the right account. If the result is uncertain, choose **Refresh** before trying again.
 

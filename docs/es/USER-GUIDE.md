@@ -6,7 +6,7 @@
 
 Esta guía explica cómo usar Gloamux desde la primera conexión. Al final encontrarás referencias de los menús, los atajos de teclado, los ajustes y los comandos.
 
-**Gloamux 2.1.22** · Si la búsqueda automática está activa, Gloamux te avisa al abrirse si hay una versión compatible más reciente. Tú decides cuándo descargarla. Gloamux pide confirmación antes de borrar el historial de actividad de todos los agentes del espacio de trabajo actual.
+**Gloamux 2.1.23** · Ya puedes continuar el inicio de sesión tras cerrar el panel de cuenta y desvincular un número de serie de Plus.
 
 Tanto en Free como en Plus, activa **Guardar el historial de conexiones** y **Registrar comandos** para guardar la salida de los comandos que Gloamux reconoce. Comprueba el estado del registro con `gloamux history status`. Ejecuta `gloamux history export report.json "deploy" --search-output` para exportar las sesiones cuyos comandos o resultados contengan «deploy».
 
@@ -792,7 +792,7 @@ Con la búsqueda automática activada, Gloamux comprueba si hay actualizaciones 
 - **No volver a mostrar** desactiva la búsqueda automática para todas las versiones. Puedes buscar actualizaciones manualmente o volver a activar la opción en **Ajustes › General**.
 - **Actualizar** descarga e instala la nueva versión y reinicia Gloamux. Guarda tu trabajo antes de pulsar el botón.
 
-Después de la versión 2.1.19, la ventana de actualización muestra las novedades solo en inglés. Consulta el [historial de versiones en español](https://gloamux.gloamkit.net/es/releases/).
+A partir de la versión 2.1.23, las novedades aparecen en inglés y chino tradicional. Consulta el [historial de versiones](https://gloamux.gloamkit.net/es/releases/).
 
 [Descargar Gloamux para Mac](https://updates.gloamux.gloamkit.net/Gloamux.dmg). Las actualizaciones automáticas y manuales utilizan AWS CloudFront. Si no está disponible, vuelva a intentarlo más tarde. Las transferencias de archivos de FTPS siguen disponibles.
 
@@ -1130,6 +1130,10 @@ Cuando se habiliten los pagos, podrás comprar Plus sin iniciar sesión. Comprue
 Comenzando con 2.1.18, Gloamux comprueba si se han revocado series cuando empieza y cada cinco minutos mientras se ejecuta en línea. Una vez confirmadas, todas las ventanas pierden los derechos proporcionados por ese serial. Miembros Team, escaños independientes pagados y cualquier prueba restante permanecen intactos.
 
 Ingrese su correo electrónico, elija Enviar código y luego introduzca el código de seis dígitos. Si su cuenta no se carga después de la verificación, elija Retry. Los tres precios del plan aparecen lado a lado, o uno por fila en una ventana estrecha.
+
+Si cierras el panel de cuenta, vuelve a abrirlo en la misma sesión de la aplicación para introducir el código vigente. La cuenta atrás solo limita el reenvío. Puedes cambiar el correo si lo escribiste mal.
+
+Elige **Gestionar licencia → Desvincular licencia** y confirma. Enviaremos el número de serie original al correo de compra o al de la cuenta actual si se emitió manualmente. Si se solicita, introduce el número original. Si el envío falla, la licencia sigue vinculada. Los Mac activados conservan Plus. El acceso a Team asociado a este número termina. No se solicita un reembolso.
 
 En **Cuenta y suscripción**, introduzca su serie, clave de licencia o código promocional en el mismo campo bajo **Gloamux Plus**. Presione Return o elija **Canjear**. Puede activar una compra web sin iniciar sesión. Inicie sesión antes de canjear un código promocional, por lo que se aplica a la cuenta correcta. Si el resultado es incierto, elija **Actualizar** antes de intentarlo de nuevo.
 

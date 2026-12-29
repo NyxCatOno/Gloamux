@@ -8,7 +8,7 @@ Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccio
 
 **[Descargar gratis para Mac · 2.1.23](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-Si la búsqueda automática está activa, Gloamux te avisa al abrirse si hay una versión compatible más reciente. Tú decides cuándo descargarla. Gloamux pide confirmación antes de borrar el historial de actividad de todos los agentes del espacio de trabajo actual.
+Ya puedes continuar el inicio de sesión tras cerrar el panel de cuenta y desvincular un número de serie de Plus.
 
 Prueba Plus gratis durante 30 días en **Ajustes → Cuenta**. No necesitas cuenta ni tarjeta. Al terminar, puedes seguir usando la versión gratuita.
 

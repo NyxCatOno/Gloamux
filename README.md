@@ -8,7 +8,7 @@ Open two SSH terminals side by side, browse files on the selected server and swi
 
 **[Download for Mac · 2.1.23](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
-When automatic checks are on, Gloamux tells you at launch if a newer compatible version is available. You decide when to download it. Gloamux asks for confirmation before clearing activity for all agents in the current workspace.
+You can now finish signing in after closing the account panel and unlink a Plus serial from your account.
 
 Start a free 30-day Plus trial in **Settings → Account**. No account or card required. Keep using Free after the trial.
 
