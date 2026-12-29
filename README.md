@@ -6,7 +6,7 @@
 
 Open two SSH terminals side by side, browse files on the selected server and switch to a Windows desktop without leaving the workspace. Gloamux runs on macOS 14 or later.
 
-**[Download for Mac · 2.1.22](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Download for Mac · 2.1.23](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 When automatic checks are on, Gloamux tells you at launch if a newer compatible version is available. You decide when to download it. Gloamux asks for confirmation before clearing activity for all agents in the current workspace.
 

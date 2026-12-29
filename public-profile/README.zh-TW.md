@@ -6,7 +6,7 @@
 
 並排開啟兩個 SSH 終端機，查看目前主機的檔案，再切到同一個工作區裡的 Windows 桌面。Gloamux 支援 macOS 14 以上版本。
 
-**[免費下載 Mac 版 · 2.1.22](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[免費下載 Mac 版 · 2.1.23](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 開啟自動檢查後，Gloamux 啟動時若發現相容的新版就會提醒你，下載時間由你決定。清除目前工作區所有代理的活動紀錄前，Gloamux 會先請你確認。
 
