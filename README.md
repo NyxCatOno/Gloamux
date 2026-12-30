@@ -6,7 +6,7 @@
 
 Open two SSH terminals side by side, browse files on the selected server and switch to a Windows desktop without leaving the workspace. Gloamux runs on macOS 14 or later.
 
-**[Download for Mac · 2.1.23](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Download for Mac · 2.1.24](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 You can now finish signing in after closing the account panel and unlink a Plus serial from your account.
 

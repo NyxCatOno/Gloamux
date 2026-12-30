@@ -6,7 +6,7 @@
 
 Abre dos terminales SSH en paralelo, consulta los archivos del servidor seleccionado y pasa a un escritorio de Windows en el mismo espacio de trabajo. Gloamux requiere macOS 14 o posterior.
 
-**[Descargar gratis para Mac · 2.1.23](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
+**[Descargar gratis para Mac · 2.1.24](https://updates.gloamux.gloamkit.net/Gloamux.dmg)**
 
 Ya puedes continuar el inicio de sesión tras cerrar el panel de cuenta y desvincular un número de serie de Plus.
 
